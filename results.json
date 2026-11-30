@@ -1,0 +1,2644 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 5.447260163949743,
+            "scoreError" : 1.3777301637278467,
+            "scoreConfidence" : [
+                4.069530000221896,
+                6.82499032767759
+            ],
+            "scorePercentiles" : {
+                "0.0" : 5.360156845291497,
+                "50.0" : 5.487243468463226,
+                "90.0" : 5.494380178094504,
+                "95.0" : 5.494380178094504,
+                "99.0" : 5.494380178094504,
+                "99.9" : 5.494380178094504,
+                "99.99" : 5.494380178094504,
+                "99.999" : 5.494380178094504,
+                "99.9999" : 5.494380178094504,
+                "100.0" : 5.494380178094504
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    5.360156845291497,
+                    5.487243468463226,
+                    5.494380178094504
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 17.31836519111768,
+            "scoreError" : 11.774509986299575,
+            "scoreConfidence" : [
+                5.543855204818106,
+                29.092875177417255
+            ],
+            "scorePercentiles" : {
+                "0.0" : 16.775193426243288,
+                "50.0" : 17.148062750112473,
+                "90.0" : 18.031839396997288,
+                "95.0" : 18.031839396997288,
+                "99.0" : 18.031839396997288,
+                "99.9" : 18.031839396997288,
+                "99.99" : 18.031839396997288,
+                "99.999" : 18.031839396997288,
+                "99.9999" : 18.031839396997288,
+                "100.0" : 18.031839396997288
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    16.775193426243288,
+                    17.148062750112473,
+                    18.031839396997288
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 25.33869401557024,
+            "scoreError" : 2.5785986457864114,
+            "scoreConfidence" : [
+                22.76009536978383,
+                27.91729266135665
+            ],
+            "scorePercentiles" : {
+                "0.0" : 25.23908028357575,
+                "50.0" : 25.276539716688333,
+                "90.0" : 25.500462046446643,
+                "95.0" : 25.500462046446643,
+                "99.0" : 25.500462046446643,
+                "99.9" : 25.500462046446643,
+                "99.99" : 25.500462046446643,
+                "99.999" : 25.500462046446643,
+                "99.9999" : 25.500462046446643,
+                "100.0" : 25.500462046446643
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    25.500462046446643,
+                    25.23908028357575,
+                    25.276539716688333
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 5.899987663436865,
+            "scoreError" : 0.6892138792081123,
+            "scoreConfidence" : [
+                5.210773784228753,
+                6.589201542644977
+            ],
+            "scorePercentiles" : {
+                "0.0" : 5.859916922418648,
+                "50.0" : 5.905091874439765,
+                "90.0" : 5.934954193452181,
+                "95.0" : 5.934954193452181,
+                "99.0" : 5.934954193452181,
+                "99.9" : 5.934954193452181,
+                "99.99" : 5.934954193452181,
+                "99.999" : 5.934954193452181,
+                "99.9999" : 5.934954193452181,
+                "100.0" : 5.934954193452181
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    5.905091874439765,
+                    5.934954193452181,
+                    5.859916922418648
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 18.083562232533257,
+            "scoreError" : 6.402384736572418,
+            "scoreConfidence" : [
+                11.681177495960839,
+                24.485946969105676
+            ],
+            "scorePercentiles" : {
+                "0.0" : 17.755651691815483,
+                "50.0" : 18.041332385710252,
+                "90.0" : 18.453702620074036,
+                "95.0" : 18.453702620074036,
+                "99.0" : 18.453702620074036,
+                "99.9" : 18.453702620074036,
+                "99.99" : 18.453702620074036,
+                "99.999" : 18.453702620074036,
+                "99.9999" : 18.453702620074036,
+                "100.0" : 18.453702620074036
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    18.041332385710252,
+                    18.453702620074036,
+                    17.755651691815483
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 32.19715968283578,
+            "scoreError" : 1.5753589505591328,
+            "scoreConfidence" : [
+                30.62180073227665,
+                33.77251863339492
+            ],
+            "scorePercentiles" : {
+                "0.0" : 32.11019926166056,
+                "50.0" : 32.19839224092689,
+                "90.0" : 32.2828875459199,
+                "95.0" : 32.2828875459199,
+                "99.0" : 32.2828875459199,
+                "99.9" : 32.2828875459199,
+                "99.99" : 32.2828875459199,
+                "99.999" : 32.2828875459199,
+                "99.9999" : 32.2828875459199,
+                "100.0" : 32.2828875459199
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    32.19839224092689,
+                    32.2828875459199,
+                    32.11019926166056
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 5.334834996904689,
+            "scoreError" : 1.0745178285331665,
+            "scoreConfidence" : [
+                4.260317168371523,
+                6.409352825437856
+            ],
+            "scorePercentiles" : {
+                "0.0" : 5.296088521628593,
+                "50.0" : 5.305803676219121,
+                "90.0" : 5.4026127928663525,
+                "95.0" : 5.4026127928663525,
+                "99.0" : 5.4026127928663525,
+                "99.9" : 5.4026127928663525,
+                "99.99" : 5.4026127928663525,
+                "99.999" : 5.4026127928663525,
+                "99.9999" : 5.4026127928663525,
+                "100.0" : 5.4026127928663525
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    5.305803676219121,
+                    5.4026127928663525,
+                    5.296088521628593
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 17.204509528853663,
+            "scoreError" : 4.438098220210039,
+            "scoreConfidence" : [
+                12.766411308643624,
+                21.6426077490637
+            ],
+            "scorePercentiles" : {
+                "0.0" : 16.944732047762162,
+                "50.0" : 17.241847492933953,
+                "90.0" : 17.426949045864877,
+                "95.0" : 17.426949045864877,
+                "99.0" : 17.426949045864877,
+                "99.9" : 17.426949045864877,
+                "99.99" : 17.426949045864877,
+                "99.999" : 17.426949045864877,
+                "99.9999" : 17.426949045864877,
+                "100.0" : 17.426949045864877
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    17.241847492933953,
+                    17.426949045864877,
+                    16.944732047762162
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 21.78208181748218,
+            "scoreError" : 11.616151348699168,
+            "scoreConfidence" : [
+                10.165930468783012,
+                33.39823316618135
+            ],
+            "scorePercentiles" : {
+                "0.0" : 21.04692893904893,
+                "50.0" : 22.140962368942173,
+                "90.0" : 22.158354144455437,
+                "95.0" : 22.158354144455437,
+                "99.0" : 22.158354144455437,
+                "99.9" : 22.158354144455437,
+                "99.99" : 22.158354144455437,
+                "99.999" : 22.158354144455437,
+                "99.9999" : 22.158354144455437,
+                "100.0" : 22.158354144455437
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    21.04692893904893,
+                    22.140962368942173,
+                    22.158354144455437
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 6.266793853488919,
+            "scoreError" : 1.7375619370570579,
+            "scoreConfidence" : [
+                4.529231916431861,
+                8.004355790545977
+            ],
+            "scorePercentiles" : {
+                "0.0" : 6.200043662161469,
+                "50.0" : 6.224476957451263,
+                "90.0" : 6.375860940854026,
+                "95.0" : 6.375860940854026,
+                "99.0" : 6.375860940854026,
+                "99.9" : 6.375860940854026,
+                "99.99" : 6.375860940854026,
+                "99.999" : 6.375860940854026,
+                "99.9999" : 6.375860940854026,
+                "100.0" : 6.375860940854026
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    6.375860940854026,
+                    6.224476957451263,
+                    6.200043662161469
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 18.982448510666817,
+            "scoreError" : 3.390805190012042,
+            "scoreConfidence" : [
+                15.591643320654775,
+                22.37325370067886
+            ],
+            "scorePercentiles" : {
+                "0.0" : 18.769374969689952,
+                "50.0" : 19.066753834902695,
+                "90.0" : 19.111216727407804,
+                "95.0" : 19.111216727407804,
+                "99.0" : 19.111216727407804,
+                "99.9" : 19.111216727407804,
+                "99.99" : 19.111216727407804,
+                "99.999" : 19.111216727407804,
+                "99.9999" : 19.111216727407804,
+                "100.0" : 19.111216727407804
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    19.066753834902695,
+                    19.111216727407804,
+                    18.769374969689952
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "0",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 32.72824702082704,
+            "scoreError" : 9.544389682031689,
+            "scoreConfidence" : [
+                23.183857338795352,
+                42.27263670285873
+            ],
+            "scorePercentiles" : {
+                "0.0" : 32.18121686765357,
+                "50.0" : 32.77980465039351,
+                "90.0" : 33.22371954443404,
+                "95.0" : 33.22371954443404,
+                "99.0" : 33.22371954443404,
+                "99.9" : 33.22371954443404,
+                "99.99" : 33.22371954443404,
+                "99.999" : 33.22371954443404,
+                "99.9999" : 33.22371954443404,
+                "100.0" : 33.22371954443404
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    32.77980465039351,
+                    33.22371954443404,
+                    32.18121686765357
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 4.046065820884777,
+            "scoreError" : 0.6702074602886892,
+            "scoreConfidence" : [
+                3.3758583605960872,
+                4.716273281173466
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.003651868656148,
+                "50.0" : 4.066680672551982,
+                "90.0" : 4.067864921446199,
+                "95.0" : 4.067864921446199,
+                "99.0" : 4.067864921446199,
+                "99.9" : 4.067864921446199,
+                "99.99" : 4.067864921446199,
+                "99.999" : 4.067864921446199,
+                "99.9999" : 4.067864921446199,
+                "100.0" : 4.067864921446199
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.066680672551982,
+                    4.003651868656148,
+                    4.067864921446199
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 10.486276080149779,
+            "scoreError" : 7.715041213076414,
+            "scoreConfidence" : [
+                2.771234867073365,
+                18.201317293226193
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.143614428417555,
+                "50.0" : 10.356324591508791,
+                "90.0" : 10.95888922052299,
+                "95.0" : 10.95888922052299,
+                "99.0" : 10.95888922052299,
+                "99.9" : 10.95888922052299,
+                "99.99" : 10.95888922052299,
+                "99.999" : 10.95888922052299,
+                "99.9999" : 10.95888922052299,
+                "100.0" : 10.95888922052299
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    10.356324591508791,
+                    10.143614428417555,
+                    10.95888922052299
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 16.88336812053896,
+            "scoreError" : 5.427238774965335,
+            "scoreConfidence" : [
+                11.456129345573625,
+                22.310606895504296
+            ],
+            "scorePercentiles" : {
+                "0.0" : 16.628032912700313,
+                "50.0" : 16.812037144101797,
+                "90.0" : 17.21003430481477,
+                "95.0" : 17.21003430481477,
+                "99.0" : 17.21003430481477,
+                "99.9" : 17.21003430481477,
+                "99.99" : 17.21003430481477,
+                "99.999" : 17.21003430481477,
+                "99.9999" : 17.21003430481477,
+                "100.0" : 17.21003430481477
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    16.812037144101797,
+                    16.628032912700313,
+                    17.21003430481477
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 4.59074759558992,
+            "scoreError" : 0.5272066391677481,
+            "scoreConfidence" : [
+                4.063540956422171,
+                5.1179542347576685
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.55842832470483,
+                "50.0" : 4.59971755101249,
+                "90.0" : 4.61409691105244,
+                "95.0" : 4.61409691105244,
+                "99.0" : 4.61409691105244,
+                "99.9" : 4.61409691105244,
+                "99.99" : 4.61409691105244,
+                "99.999" : 4.61409691105244,
+                "99.9999" : 4.61409691105244,
+                "100.0" : 4.61409691105244
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.59971755101249,
+                    4.55842832470483,
+                    4.61409691105244
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 10.820807436924056,
+            "scoreError" : 2.167431787870568,
+            "scoreConfidence" : [
+                8.653375649053489,
+                12.988239224794624
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.69334069843666,
+                "50.0" : 10.840624718636068,
+                "90.0" : 10.92845689369944,
+                "95.0" : 10.92845689369944,
+                "99.0" : 10.92845689369944,
+                "99.9" : 10.92845689369944,
+                "99.99" : 10.92845689369944,
+                "99.999" : 10.92845689369944,
+                "99.9999" : 10.92845689369944,
+                "100.0" : 10.92845689369944
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    10.840624718636068,
+                    10.69334069843666,
+                    10.92845689369944
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 47.10015840472744,
+            "scoreError" : 27.450587127588143,
+            "scoreConfidence" : [
+                19.649571277139295,
+                74.55074553231557
+            ],
+            "scorePercentiles" : {
+                "0.0" : 45.68204886741578,
+                "50.0" : 46.93988950566497,
+                "90.0" : 48.678536841101575,
+                "95.0" : 48.678536841101575,
+                "99.0" : 48.678536841101575,
+                "99.9" : 48.678536841101575,
+                "99.99" : 48.678536841101575,
+                "99.999" : 48.678536841101575,
+                "99.9999" : 48.678536841101575,
+                "100.0" : 48.678536841101575
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    45.68204886741578,
+                    46.93988950566497,
+                    48.678536841101575
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 3.9569787098908136,
+            "scoreError" : 0.4254010096613148,
+            "scoreConfidence" : [
+                3.531577700229499,
+                4.382379719552128
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.931000457446978,
+                "50.0" : 3.9638391093871848,
+                "90.0" : 3.9760965628382774,
+                "95.0" : 3.9760965628382774,
+                "99.0" : 3.9760965628382774,
+                "99.9" : 3.9760965628382774,
+                "99.99" : 3.9760965628382774,
+                "99.999" : 3.9760965628382774,
+                "99.9999" : 3.9760965628382774,
+                "100.0" : 3.9760965628382774
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    3.9638391093871848,
+                    3.931000457446978,
+                    3.9760965628382774
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 10.271606893202245,
+            "scoreError" : 2.5266302902850954,
+            "scoreConfidence" : [
+                7.744976602917149,
+                12.798237183487341
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.112865036250664,
+                "50.0" : 10.33421134518661,
+                "90.0" : 10.36774429816946,
+                "95.0" : 10.36774429816946,
+                "99.0" : 10.36774429816946,
+                "99.9" : 10.36774429816946,
+                "99.99" : 10.36774429816946,
+                "99.999" : 10.36774429816946,
+                "99.9999" : 10.36774429816946,
+                "100.0" : 10.36774429816946
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    10.112865036250664,
+                    10.36774429816946,
+                    10.33421134518661
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 16.57589644912888,
+            "scoreError" : 10.942368258241833,
+            "scoreConfidence" : [
+                5.633528190887047,
+                27.51826470737071
+            ],
+            "scorePercentiles" : {
+                "0.0" : 16.167429504367135,
+                "50.0" : 16.295762432623217,
+                "90.0" : 17.264497410396288,
+                "95.0" : 17.264497410396288,
+                "99.0" : 17.264497410396288,
+                "99.9" : 17.264497410396288,
+                "99.99" : 17.264497410396288,
+                "99.999" : 17.264497410396288,
+                "99.9999" : 17.264497410396288,
+                "100.0" : 17.264497410396288
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    16.167429504367135,
+                    16.295762432623217,
+                    17.264497410396288
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 4.625515956858484,
+            "scoreError" : 1.1165423785607678,
+            "scoreConfidence" : [
+                3.5089735782977165,
+                5.742058335419252
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.556008395911042,
+                "50.0" : 4.649217933495004,
+                "90.0" : 4.671321541169407,
+                "95.0" : 4.671321541169407,
+                "99.0" : 4.671321541169407,
+                "99.9" : 4.671321541169407,
+                "99.99" : 4.671321541169407,
+                "99.999" : 4.671321541169407,
+                "99.9999" : 4.671321541169407,
+                "100.0" : 4.671321541169407
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.556008395911042,
+                    4.649217933495004,
+                    4.671321541169407
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 10.821181681720025,
+            "scoreError" : 1.7668770161570098,
+            "scoreConfidence" : [
+                9.054304665563016,
+                12.588058697877035
+            ],
+            "scorePercentiles" : {
+                "0.0" : 10.74315744149769,
+                "50.0" : 10.790812293319982,
+                "90.0" : 10.929575310342402,
+                "95.0" : 10.929575310342402,
+                "99.0" : 10.929575310342402,
+                "99.9" : 10.929575310342402,
+                "99.99" : 10.929575310342402,
+                "99.999" : 10.929575310342402,
+                "99.9999" : 10.929575310342402,
+                "100.0" : 10.929575310342402
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    10.790812293319982,
+                    10.74315744149769,
+                    10.929575310342402
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "50",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 37.44078783121925,
+            "scoreError" : 8.598384515010029,
+            "scoreConfidence" : [
+                28.842403316209218,
+                46.03917234622928
+            ],
+            "scorePercentiles" : {
+                "0.0" : 37.003949935817424,
+                "50.0" : 37.37812088852148,
+                "90.0" : 37.94029266931884,
+                "95.0" : 37.94029266931884,
+                "99.0" : 37.94029266931884,
+                "99.9" : 37.94029266931884,
+                "99.99" : 37.94029266931884,
+                "99.999" : 37.94029266931884,
+                "99.9999" : 37.94029266931884,
+                "100.0" : 37.94029266931884
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    37.003949935817424,
+                    37.94029266931884,
+                    37.37812088852148
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 3.4029640381652464,
+            "scoreError" : 0.5746205851984221,
+            "scoreConfidence" : [
+                2.8283434529668243,
+                3.9775846233636685
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.374005989474228,
+                "50.0" : 3.398387148832944,
+                "90.0" : 3.4364989761885676,
+                "95.0" : 3.4364989761885676,
+                "99.0" : 3.4364989761885676,
+                "99.9" : 3.4364989761885676,
+                "99.99" : 3.4364989761885676,
+                "99.999" : 3.4364989761885676,
+                "99.9999" : 3.4364989761885676,
+                "100.0" : 3.4364989761885676
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    3.374005989474228,
+                    3.4364989761885676,
+                    3.398387148832944
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 4.519433607990521,
+            "scoreError" : 1.7912296028278691,
+            "scoreConfidence" : [
+                2.7282040051626524,
+                6.31066321081839
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.425976752299189,
+                "50.0" : 4.510580293292651,
+                "90.0" : 4.621743778379725,
+                "95.0" : 4.621743778379725,
+                "99.0" : 4.621743778379725,
+                "99.9" : 4.621743778379725,
+                "99.99" : 4.621743778379725,
+                "99.999" : 4.621743778379725,
+                "99.9999" : 4.621743778379725,
+                "100.0" : 4.621743778379725
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.621743778379725,
+                    4.425976752299189,
+                    4.510580293292651
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 16.94732972510442,
+            "scoreError" : 1.563596076321589,
+            "scoreConfidence" : [
+                15.383733648782831,
+                18.51092580142601
+            ],
+            "scorePercentiles" : {
+                "0.0" : 16.85820342475268,
+                "50.0" : 16.95463846019521,
+                "90.0" : 17.029147290365376,
+                "95.0" : 17.029147290365376,
+                "99.0" : 17.029147290365376,
+                "99.9" : 17.029147290365376,
+                "99.99" : 17.029147290365376,
+                "99.999" : 17.029147290365376,
+                "99.9999" : 17.029147290365376,
+                "100.0" : 17.029147290365376
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    16.95463846019521,
+                    17.029147290365376,
+                    16.85820342475268
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 3.3578031742233656,
+            "scoreError" : 1.6105444563753413,
+            "scoreConfidence" : [
+                1.7472587178480243,
+                4.968347630598707
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.3051161184212807,
+                "50.0" : 3.3085735331147035,
+                "90.0" : 3.4597198711341126,
+                "95.0" : 3.4597198711341126,
+                "99.0" : 3.4597198711341126,
+                "99.9" : 3.4597198711341126,
+                "99.99" : 3.4597198711341126,
+                "99.999" : 3.4597198711341126,
+                "99.9999" : 3.4597198711341126,
+                "100.0" : 3.4597198711341126
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    3.4597198711341126,
+                    3.3085735331147035,
+                    3.3051161184212807
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 4.562073341239631,
+            "scoreError" : 0.5900104585791563,
+            "scoreConfidence" : [
+                3.9720628826604747,
+                5.152083799818787
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.524808450541755,
+                "50.0" : 4.578607796722427,
+                "90.0" : 4.58280377645471,
+                "95.0" : 4.58280377645471,
+                "99.0" : 4.58280377645471,
+                "99.9" : 4.58280377645471,
+                "99.99" : 4.58280377645471,
+                "99.999" : 4.58280377645471,
+                "99.9999" : 4.58280377645471,
+                "100.0" : 4.58280377645471
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.578607796722427,
+                    4.58280377645471,
+                    4.524808450541755
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 46.71409846144826,
+            "scoreError" : 14.809726878587371,
+            "scoreConfidence" : [
+                31.90437158286089,
+                61.52382534003563
+            ],
+            "scorePercentiles" : {
+                "0.0" : 45.803719324715104,
+                "50.0" : 46.975949738556366,
+                "90.0" : 47.362626321073314,
+                "95.0" : 47.362626321073314,
+                "99.0" : 47.362626321073314,
+                "99.9" : 47.362626321073314,
+                "99.99" : 47.362626321073314,
+                "99.999" : 47.362626321073314,
+                "99.9999" : 47.362626321073314,
+                "100.0" : 47.362626321073314
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    47.362626321073314,
+                    46.975949738556366,
+                    45.803719324715104
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 3.2140718224668188,
+            "scoreError" : 0.6734104253441852,
+            "scoreConfidence" : [
+                2.5406613971226335,
+                3.887482247811004
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.1851751301499593,
+                "50.0" : 3.20138671926391,
+                "90.0" : 3.2556536179865874,
+                "95.0" : 3.2556536179865874,
+                "99.0" : 3.2556536179865874,
+                "99.9" : 3.2556536179865874,
+                "99.99" : 3.2556536179865874,
+                "99.999" : 3.2556536179865874,
+                "99.9999" : 3.2556536179865874,
+                "100.0" : 3.2556536179865874
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    3.1851751301499593,
+                    3.2556536179865874,
+                    3.20138671926391
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 4.231569269025777,
+            "scoreError" : 0.09159269564127454,
+            "scoreConfidence" : [
+                4.139976573384502,
+                4.323161964667052
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.2267939589880585,
+                "50.0" : 4.231110386127429,
+                "90.0" : 4.236803461961845,
+                "95.0" : 4.236803461961845,
+                "99.0" : 4.236803461961845,
+                "99.9" : 4.236803461961845,
+                "99.99" : 4.236803461961845,
+                "99.999" : 4.236803461961845,
+                "99.9999" : 4.236803461961845,
+                "100.0" : 4.236803461961845
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.236803461961845,
+                    4.231110386127429,
+                    4.2267939589880585
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 11.608148125977406,
+            "scoreError" : 2.8274201606599036,
+            "scoreConfidence" : [
+                8.780727965317503,
+                14.43556828663731
+            ],
+            "scorePercentiles" : {
+                "0.0" : 11.503693907166484,
+                "50.0" : 11.534534368326623,
+                "90.0" : 11.78621610243911,
+                "95.0" : 11.78621610243911,
+                "99.0" : 11.78621610243911,
+                "99.9" : 11.78621610243911,
+                "99.99" : 11.78621610243911,
+                "99.999" : 11.78621610243911,
+                "99.9999" : 11.78621610243911,
+                "100.0" : 11.78621610243911
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    11.78621610243911,
+                    11.534534368326623,
+                    11.503693907166484
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 3.051694409522481,
+            "scoreError" : 1.299883927336006,
+            "scoreConfidence" : [
+                1.751810482186475,
+                4.351578336858488
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.99223575184111,
+                "50.0" : 3.032177322386225,
+                "90.0" : 3.1306701543401094,
+                "95.0" : 3.1306701543401094,
+                "99.0" : 3.1306701543401094,
+                "99.9" : 3.1306701543401094,
+                "99.99" : 3.1306701543401094,
+                "99.999" : 3.1306701543401094,
+                "99.9999" : 3.1306701543401094,
+                "100.0" : 3.1306701543401094
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.99223575184111,
+                    3.032177322386225,
+                    3.1306701543401094
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 4.255388980385972,
+            "scoreError" : 0.9585852982979519,
+            "scoreConfidence" : [
+                3.2968036820880204,
+                5.213974278683924
+            ],
+            "scorePercentiles" : {
+                "0.0" : 4.195455084874061,
+                "50.0" : 4.277186230772241,
+                "90.0" : 4.293525625511616,
+                "95.0" : 4.293525625511616,
+                "99.0" : 4.293525625511616,
+                "99.9" : 4.293525625511616,
+                "99.99" : 4.293525625511616,
+                "99.999" : 4.293525625511616,
+                "99.9999" : 4.293525625511616,
+                "100.0" : 4.293525625511616
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    4.293525625511616,
+                    4.195455084874061,
+                    4.277186230772241
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "90",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 27.210787010814823,
+            "scoreError" : 8.387069980482226,
+            "scoreConfidence" : [
+                18.823717030332595,
+                35.59785699129705
+            ],
+            "scorePercentiles" : {
+                "0.0" : 26.820365454135416,
+                "50.0" : 27.094510950810996,
+                "90.0" : 27.71748462749806,
+                "95.0" : 27.71748462749806,
+                "99.0" : 27.71748462749806,
+                "99.9" : 27.71748462749806,
+                "99.99" : 27.71748462749806,
+                "99.999" : 27.71748462749806,
+                "99.9999" : 27.71748462749806,
+                "100.0" : 27.71748462749806
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    26.820365454135416,
+                    27.094510950810996,
+                    27.71748462749806
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 2.7130161382832867,
+            "scoreError" : 0.3826742491326373,
+            "scoreConfidence" : [
+                2.3303418891506493,
+                3.095690387415924
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.7008651430031936,
+                "50.0" : 2.7009465653537164,
+                "90.0" : 2.737236706492951,
+                "95.0" : 2.737236706492951,
+                "99.0" : 2.737236706492951,
+                "99.9" : 2.737236706492951,
+                "99.99" : 2.737236706492951,
+                "99.999" : 2.737236706492951,
+                "99.9999" : 2.737236706492951,
+                "100.0" : 2.737236706492951
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.737236706492951,
+                    2.7009465653537164,
+                    2.7008651430031936
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 2.9220232878506653,
+            "scoreError" : 0.4864411866518391,
+            "scoreConfidence" : [
+                2.4355821011988263,
+                3.4084644745025043
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.9039110727411246,
+                "50.0" : 2.9095178076569344,
+                "90.0" : 2.9526409831539366,
+                "95.0" : 2.9526409831539366,
+                "99.0" : 2.9526409831539366,
+                "99.9" : 2.9526409831539366,
+                "99.99" : 2.9526409831539366,
+                "99.999" : 2.9526409831539366,
+                "99.9999" : 2.9526409831539366,
+                "100.0" : 2.9526409831539366
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.9095178076569344,
+                    2.9526409831539366,
+                    2.9039110727411246
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "existing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 17.869140642312445,
+            "scoreError" : 4.633956895979842,
+            "scoreConfidence" : [
+                13.235183746332602,
+                22.503097538292288
+            ],
+            "scorePercentiles" : {
+                "0.0" : 17.712140943507805,
+                "50.0" : 17.733092710370542,
+                "90.0" : 18.16218827305899,
+                "95.0" : 18.16218827305899,
+                "99.0" : 18.16218827305899,
+                "99.9" : 18.16218827305899,
+                "99.99" : 18.16218827305899,
+                "99.999" : 18.16218827305899,
+                "99.9999" : 18.16218827305899,
+                "100.0" : 18.16218827305899
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    17.733092710370542,
+                    17.712140943507805,
+                    18.16218827305899
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 2.860493944965114,
+            "scoreError" : 1.6454859745005852,
+            "scoreConfidence" : [
+                1.215007970464529,
+                4.505979919465699
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.784705573507477,
+                "50.0" : 2.836524046483668,
+                "90.0" : 2.9602522149041977,
+                "95.0" : 2.9602522149041977,
+                "99.0" : 2.9602522149041977,
+                "99.9" : 2.9602522149041977,
+                "99.99" : 2.9602522149041977,
+                "99.999" : 2.9602522149041977,
+                "99.9999" : 2.9602522149041977,
+                "100.0" : 2.9602522149041977
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.784705573507477,
+                    2.836524046483668,
+                    2.9602522149041977
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 2.9530631218053163,
+            "scoreError" : 1.8962795102498748,
+            "scoreConfidence" : [
+                1.0567836115554414,
+                4.849342632055191
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.889020172808026,
+                "50.0" : 2.8971772217558067,
+                "90.0" : 3.0729919708521165,
+                "95.0" : 3.0729919708521165,
+                "99.0" : 3.0729919708521165,
+                "99.9" : 3.0729919708521165,
+                "99.99" : 3.0729919708521165,
+                "99.999" : 3.0729919708521165,
+                "99.9999" : 3.0729919708521165,
+                "100.0" : 3.0729919708521165
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    3.0729919708521165,
+                    2.8971772217558067,
+                    2.889020172808026
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "existing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 32.14013296382993,
+            "scoreError" : 5.604336307871444,
+            "scoreConfidence" : [
+                26.535796655958485,
+                37.74446927170137
+            ],
+            "scorePercentiles" : {
+                "0.0" : 31.841439265200393,
+                "50.0" : 32.12378781129692,
+                "90.0" : 32.45517181499247,
+                "95.0" : 32.45517181499247,
+                "99.0" : 32.45517181499247,
+                "99.9" : 32.45517181499247,
+                "99.99" : 32.45517181499247,
+                "99.999" : 32.45517181499247,
+                "99.9999" : 32.45517181499247,
+                "100.0" : 32.45517181499247
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    31.841439265200393,
+                    32.45517181499247,
+                    32.12378781129692
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 2.7268192436277943,
+            "scoreError" : 0.9127297070880027,
+            "scoreConfidence" : [
+                1.8140895365397915,
+                3.639548950715797
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.6711302998076563,
+                "50.0" : 2.7413582072314724,
+                "90.0" : 2.767969223844254,
+                "95.0" : 2.767969223844254,
+                "99.0" : 2.767969223844254,
+                "99.9" : 2.767969223844254,
+                "99.99" : 2.767969223844254,
+                "99.999" : 2.767969223844254,
+                "99.9999" : 2.767969223844254,
+                "100.0" : 2.767969223844254
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.767969223844254,
+                    2.7413582072314724,
+                    2.6711302998076563
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 2.9313480238033383,
+            "scoreError" : 0.8946080828752142,
+            "scoreConfidence" : [
+                2.036739940928124,
+                3.8259561066785523
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.875305305963001,
+                "50.0" : 2.9523702782887775,
+                "90.0" : 2.9663684871582365,
+                "95.0" : 2.9663684871582365,
+                "99.0" : 2.9663684871582365,
+                "99.9" : 2.9663684871582365,
+                "99.99" : 2.9663684871582365,
+                "99.999" : 2.9663684871582365,
+                "99.9999" : 2.9663684871582365,
+                "100.0" : 2.9663684871582365
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.875305305963001,
+                    2.9663684871582365,
+                    2.9523702782887775
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "missing",
+            "mapSize" : "100",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 11.597333422248406,
+            "scoreError" : 3.9790976174759245,
+            "scoreConfidence" : [
+                7.618235804772482,
+                15.57643103972433
+            ],
+            "scorePercentiles" : {
+                "0.0" : 11.355308603626078,
+                "50.0" : 11.658021802144685,
+                "90.0" : 11.778669860974457,
+                "95.0" : 11.778669860974457,
+                "99.0" : 11.778669860974457,
+                "99.9" : 11.778669860974457,
+                "99.99" : 11.778669860974457,
+                "99.999" : 11.778669860974457,
+                "99.9999" : 11.778669860974457,
+                "100.0" : 11.778669860974457
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    11.355308603626078,
+                    11.658021802144685,
+                    11.778669860974457
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "HashMap"
+        },
+        "primaryMetric" : {
+            "score" : 3.136972551023604,
+            "scoreError" : 1.8741168837855513,
+            "scoreConfidence" : [
+                1.2628556672380529,
+                5.011089434809156
+            ],
+            "scorePercentiles" : {
+                "0.0" : 3.039544890189343,
+                "50.0" : 3.1270889670419355,
+                "90.0" : 3.244283795839535,
+                "95.0" : 3.244283795839535,
+                "99.0" : 3.244283795839535,
+                "99.9" : 3.244283795839535,
+                "99.99" : 3.244283795839535,
+                "99.999" : 3.244283795839535,
+                "99.9999" : 3.244283795839535,
+                "100.0" : 3.244283795839535
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    3.244283795839535,
+                    3.039544890189343,
+                    3.1270889670419355
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentHashMap"
+        },
+        "primaryMetric" : {
+            "score" : 2.8828154594303848,
+            "scoreError" : 1.024225691667976,
+            "scoreConfidence" : [
+                1.8585897677624088,
+                3.907041151098361
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2.8340939974052373,
+                "50.0" : 2.8701423393020424,
+                "90.0" : 2.944210041583876,
+                "95.0" : 2.944210041583876,
+                "99.0" : 2.944210041583876,
+                "99.9" : 2.944210041583876,
+                "99.99" : 2.944210041583876,
+                "99.999" : 2.944210041583876,
+                "99.9999" : 2.944210041583876,
+                "100.0" : 2.944210041583876
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    2.944210041583876,
+                    2.8701423393020424,
+                    2.8340939974052373
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "ru.itmo.MapBenchmark.getOrPut",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "C:\\Program Files\\Java\\jdk-25.0.2\\bin\\java.exe",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "25.0.2",
+        "vmName" : "Java HotSpot(TM) 64-Bit Server VM",
+        "vmVersion" : "25.0.2+10-LTS-69",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "getPercent" : "100",
+            "lookupType" : "missing",
+            "mapSize" : "10000",
+            "mapType" : "ConcurrentSkipListMap"
+        },
+        "primaryMetric" : {
+            "score" : 30.478477054151416,
+            "scoreError" : 16.760377410383178,
+            "scoreConfidence" : [
+                13.718099643768237,
+                47.2388544645346
+            ],
+            "scorePercentiles" : {
+                "0.0" : 29.91279366038253,
+                "50.0" : 29.98414550135078,
+                "90.0" : 31.538492000720947,
+                "95.0" : 31.538492000720947,
+                "99.0" : 31.538492000720947,
+                "99.9" : 31.538492000720947,
+                "99.99" : 31.538492000720947,
+                "99.999" : 31.538492000720947,
+                "99.9999" : 31.538492000720947,
+                "100.0" : 31.538492000720947
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    31.538492000720947,
+                    29.91279366038253,
+                    29.98414550135078
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+
