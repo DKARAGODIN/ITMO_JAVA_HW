@@ -1,107 +1,151 @@
 package ru.itmo;
 
-import java.util.LinkedList;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-public class FixedThreadPool implements ThreadPool {
-    private final int numberOfThreads;
+public final class FixedThreadPool implements ThreadPool {
     private final Thread[] workers;
-    private final LinkedList<Task<?>> tasks;
-    private final Lock tasksLock;
-    private final Condition tasksCond;
-    private final AtomicBoolean shutdowned;
+    private final @Nullable Task<?>[] running;
+    private final ReentrantLock tasksLock = new ReentrantLock();
+    private final Condition tasksCond = tasksLock.newCondition();
+    private final Deque<Task<?>> tasks = new ArrayDeque<>();
+    private final AtomicBoolean stopped = new AtomicBoolean();
 
     public FixedThreadPool(int numberOfThreads) {
         if (numberOfThreads <= 0) {
             throw new IllegalArgumentException();
         }
 
-        this.numberOfThreads = numberOfThreads;
-        this.workers = new Thread[numberOfThreads];
-        this.tasks = new LinkedList<>();
-        this.tasksLock = new ReentrantLock();
-        this.tasksCond = tasksLock.newCondition();
-        this.shutdowned = new AtomicBoolean(false);
-
-        for (int i = 0; i < numberOfThreads; i++) {
-            this.workers[i] = new Thread(new Worker());
-            this.workers[i].start();
+        workers = new Thread[numberOfThreads];
+        running = new Task<?>[numberOfThreads];
+        for (var i = 0; i < numberOfThreads; i++) {
+            workers[i] = new Thread(new Worker(i));
+            workers[i].start();
         }
     }
 
     @Override
     public <R> @NonNull LightFuture<R> submit(Supplier<? extends R> supplier) {
         Objects.requireNonNull(supplier);
-
-        var task = new RootTask<R>(supplier);
-        enqueue(task);
-        return new FixedThreadPoolLightFuture<R>(task);
+        tasksLock.lock();
+        try {
+            if (stopped.get()) {
+                throw new IllegalStateException();
+            }
+            var task = new RootTask<R>(supplier);
+            tasks.addLast(task);
+            tasksCond.signal();
+            return task;
+        } finally {
+            tasksLock.unlock();
+        }
     }
 
     @Override
     public void shutdown() {
+        for (var worker : workers) {
+            if (worker == Thread.currentThread()) {
+                throw new IllegalStateException();
+            }
+        }
         tasksLock.lock();
-
         try {
-            this.shutdowned.set(true);
-            for (var thread : workers) {
-                thread.interrupt();
-            }
-            for (var thread : workers) {
-                try {
-                    thread.join();
-                } catch (InterruptedException exc) {
-                    // ignore
+            if (!stopped.get()) {
+                stopped.set(true);
+                for (var worker : workers) {
+                    worker.interrupt();
                 }
-            }
-            for (var task : tasks) {
-                task.lock.unlock();
+                for (var task : running) {
+                    if (task != null) {
+                        task.cancelChildren(null);
+                    }
+                }
+                for (var task : tasks) {
+                    task.cancel(null);
+                }
+                tasks.clear();
+                tasksCond.signalAll();
             }
         } finally {
             tasksLock.unlock();
+        }
+
+        var interrupted = false;
+        for (var worker : workers) {
+            while (worker.isAlive()) {
+                try {
+                    worker.join();
+                } catch (InterruptedException exception) {
+                    interrupted = true;
+                }
+            }
+        }
+        if (interrupted) {
+            Thread.currentThread().interrupt();
         }
     }
 
     @Override
     public int getNumberOfThreads() {
-        return numberOfThreads;
+        return workers.length;
     }
 
-    private void enqueue(Task<?> task) {
+    private void enqueueAll(List<Task<?>> pending) {
         tasksLock.lock();
         try {
-            tasks.add(task);
-            tasksCond.signal();
+            if (stopped.get()) {
+                cancelAll(pending, null);
+            } else {
+                for (var task : pending) {
+                    tasks.addLast(task);
+                    tasksCond.signal();
+                }
+            }
         } finally {
             tasksLock.unlock();
         }
     }
 
-    private class Worker implements Runnable {
+    private void cancelAll(List<Task<?>> roots, @Nullable Throwable cause) {
+        for (var task : roots) {
+            task.cancel(cause);
+        }
+    }
+
+    private final class Worker implements Runnable {
+        private final int workerIndex;
+
+        private Worker(int workerIndex) {
+            this.workerIndex = workerIndex;
+        }
+
         @Override
         public void run() {
             while (true) {
+                Task<?> task;
                 tasksLock.lock();
-                Task<?> task = null;
                 try {
-                    while (tasks.isEmpty()) {
-                        try {
-                            tasksCond.await();
-                        } catch (InterruptedException exc) {
-                            // TODO:
-                            return;
-                        }
+                    running[workerIndex] = null;
+                    while (tasks.isEmpty() && !stopped.get()) {
+                        tasksCond.awaitUninterruptibly();
                     }
-                    task = tasks.remove();
+                    if (stopped.get()) {
+                        return;
+                    }
+                    Thread.interrupted();
+                    task = tasks.removeFirst();
+                    running[workerIndex] = task;
                 } finally {
                     tasksLock.unlock();
                 }
@@ -110,137 +154,150 @@ public class FixedThreadPool implements ThreadPool {
         }
     }
 
-    private record TaskResult<R>(R value, Throwable err) {
+    private record TaskResult<R>(@Nullable R value, @Nullable Throwable err) {
     }
 
-    private abstract sealed class Task<R> {
-        private final Lock lock;
-        private AtomicReference<TaskResult<R>> result;
+    private abstract sealed class Task<R> implements LightFuture<R> {
+        private final ReentrantLock lock = new ReentrantLock();
+        private final Condition completed = lock.newCondition();
+        private final AtomicReference<@Nullable TaskResult<R>> result = new AtomicReference<>();
+        private final List<Task<?>> children = new ArrayList<>();
 
-        private final Lock childsLock;
-        private LinkedList<Task<?>> childs;
+        abstract R runImpl();
 
-        public Task() {
-            this.lock = new ReentrantLock();
-            this.result = new AtomicReference<TaskResult<R>>();
-            this.childsLock = new ReentrantLock();
-            this.childs = new LinkedList<Task<?>>();
-
+        private void run() {
+            TaskResult<R> outcome;
+            try {
+                outcome = new TaskResult<>(runImpl(), null);
+            } catch (Throwable err) {
+                outcome = new TaskResult<>(null, err);
+            }
             lock.lock();
+            try {
+                result.set(outcome);
+                completed.signalAll();
+            } finally {
+                lock.unlock();
+            }
+            if (outcome.value == null) {
+                cancelAll(children, outcome.err);
+            } else {
+                enqueueAll(children);
+            }
         }
 
-        protected abstract R runImpl();
-
-        public void run() {
+        private void cancel(@Nullable Throwable cause) {
+            lock.lock();
             try {
-                try {
-                    result.set(new TaskResult<R>(runImpl(), null));
-                    for (var child : childs) {
-                        enqueue(child);
-                    }
-                } catch (Throwable err) {
-                    cancel(err);
+                if (result.get() != null) {
+                    return;
+                }
+                result.set(new TaskResult<>(null, cause));
+                completed.signalAll();
+                cancelAll(children, cause);
+            } finally {
+                lock.unlock();
+            }
+        }
+
+        private void cancelChildren(@Nullable Throwable cause) {
+            lock.lock();
+            try {
+                if (result.get() == null) {
+                    cancelAll(children, cause);
                 }
             } finally {
                 lock.unlock();
             }
         }
 
-        public void cancel(Throwable err) {
-            childsLock.lock();
-
-            try {
-                result.set(new TaskResult<R>(null, err));
-
-                for (var child : childs) {
-                    child.cancel(err);
-                    child.lock.unlock();
-                }
-            } finally {
-                childsLock.unlock();
-            }
+        @Override
+        public boolean isReady() {
+            return result.get() != null;
         }
 
-        public <R1> FixedThreadPoolLightFuture<R1> thenApply(Function<? super R, ? extends R1> func) {
-            childsLock.lock();
-            try {
-                var task = new ChildTask<R, R1>(this, func);
-                childs.add(task);
-                return new FixedThreadPoolLightFuture<R1>(task);
-            } finally {
-                childsLock.unlock();
+        @Override
+        public @NonNull R get() throws LightExecutionException, InterruptedException {
+            var outcome = result.get();
+            if (outcome == null) {
+                lock.lockInterruptibly();
+                try {
+                    outcome = result.get();
+                    while (outcome == null) {
+                        completed.await();
+                        outcome = result.get();
+                    }
+                } finally {
+                    lock.unlock();
+                }
             }
+            if (outcome.err != null) {
+                throw new LightExecutionException(outcome.err);
+            }
+            if (outcome.value == null) {
+                throw new InterruptedException();
+            }
+            return outcome.value;
+        }
+
+        @Override
+        public <R1> @NonNull LightFuture<R1> thenApply(Function<? super R, ? extends R1> function) {
+            Objects.requireNonNull(function);
+            Task<R1> child = new ChildTask<>(this, function);
+            var outcome = result.get();
+            if (outcome == null && !stopped.get()) {
+                lock.lock();
+                try {
+                    outcome = result.get();
+                    if (outcome == null && !stopped.get()) {
+                        children.add(child);
+                        return child;
+                    }
+                } finally {
+                    lock.unlock();
+                }
+            }
+            if (outcome != null && outcome.value == null) {
+                child.result.set(new TaskResult<>(null, outcome.err));
+            } else if (stopped.get()) {
+                child.result.set(new TaskResult<>(null, null));
+            } else {
+                enqueueAll(List.of(child));
+            }
+            return child;
         }
     }
 
     private final class RootTask<R> extends Task<R> {
         private final Supplier<? extends R> supplier;
 
-        public RootTask(Supplier<? extends R> supplier) {
-            super();
+        private RootTask(Supplier<? extends R> supplier) {
             this.supplier = supplier;
         }
 
         @Override
-        protected R runImpl() {
+        R runImpl() {
             return supplier.get();
         }
-
     }
 
     private final class ChildTask<R1, R> extends Task<R> {
         private final Task<R1> parent;
         private final Function<? super R1, ? extends R> func;
 
-        public ChildTask(Task<R1> parent, Function<? super R1, ? extends R> func) {
+        private ChildTask(Task<R1> parent, Function<? super R1, ? extends R> func) {
             this.parent = parent;
             this.func = func;
         }
 
         @Override
-        protected R runImpl() {
+        R runImpl() {
             var parentResult = parent.result.get();
-            assert parentResult != null && parentResult.value != null;
-            return func.apply(parentResult.value);
-        }
-    }
-
-    class FixedThreadPoolLightFuture<R> implements LightFuture<R> {
-        private Task<R> task;
-
-        public FixedThreadPoolLightFuture(Task<R> task) {
-            this.task = task;
-        }
-
-        @Override
-        public boolean isReady() {
-            return task.result.get() != null;
-        }
-
-        @Override
-        public @NonNull R get() throws LightExecutionException, InterruptedException {
-            task.lock.lockInterruptibly();
-
-            try {
-                var result = task.result.get();
-                assert result != null;
-                if (result.err == null && result.value == null) {
-                    throw new InterruptedException();
-                }
-
-                if (result.err != null) {
-                    throw new LightExecutionException(result.err);
-                }
-
-                return result.value;
-            } finally {
-                task.lock.unlock();
+            if (parentResult == null || parentResult.value == null) {
+                // NOTE: `assert` doesn't count as null check assertion
+                throw new AssertionError();
             }
-        }
-
-        @Override
-        public <R1> @NonNull LightFuture<R1> thenApply(Function<? super R, ? extends R1> function) {
-            return task.thenApply(function);
+            return func.apply(parentResult.value);
         }
     }
 }
