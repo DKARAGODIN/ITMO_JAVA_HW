@@ -8,85 +8,107 @@ import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.NonNull;
 import ru.itmo.LightExecutionException;
 import ru.itmo.LightFuture;
 import ru.itmo.ThreadPool;
 
-public class ThreadPoolImpl implements ThreadPool {
+public final class ThreadPoolImpl implements ThreadPool {
     private final Collection<Thread> pool;
-    private final Queue<Task<?>> taskQueue = new ArrayDeque<>();
+    private final Queue<Task> taskQueue = new ArrayDeque<>();
     private final Lock lock = new ReentrantLock();
     private final Condition freeTask = lock.newCondition();
-    private boolean isAlive = true;
+    private volatile boolean isAlive = true;
 
     public ThreadPoolImpl(int threadsCount) {
         Runnable worker = () -> {
-            try {
-                while (isAlive) {
-                    lock.lock();
-                    while (taskQueue.isEmpty()) {
-                        freeTask.await();
-                    }
-                    Task<?> task = taskQueue.poll();
-                    lock.unlock();
+            while (isAlive) {
+                Task task;
+                try {
+                    lock.lockInterruptibly();
                     try {
-                        runTask(task);
-                    } catch (Exception e) {
-                        task.future.setError(e);
+                        while (taskQueue.isEmpty()) {
+                            freeTask.await();
+                        }
+                        task = taskQueue.remove();
+                    } finally {
+                        lock.unlock();
                     }
+                } catch (InterruptedException ex) {
+                    continue;
                 }
-            } catch (InterruptedException e) {
-                lock.unlock();
+                try {
+                    task.action.run();
+                } catch (Throwable ex) {
+                    task.future.setError(ex);
+                }
             }
         };
 
         pool = new ArrayList<>(threadsCount);
         for (int i = 0; i < threadsCount; ++i) {
             Thread t = new Thread(worker);
-            t.start();
             pool.add(t);
+            t.start();
         }
     }
 
     @Override
     public <R> @NonNull LightFuture<R> submit(Supplier<? extends R> supplier) {
         var future = new LightFutureImpl<R>(this);
-        enqueue(supplier, future);
+        enqueue(() -> future.setValue(supplier.get()), future);
         return future;
     }
 
-    <R> void enqueue(Supplier<? extends R> supplier, LightFutureImpl<R> future) {
+    void enqueue(Runnable action, LightFutureImpl<?> future) {
         lock.lock();
         try {
-            if (!isAlive) {
-                future.setError(new LightExecutionException("Thread pool has been shutdown"));
-                return;
+            taskQueue.add(new Task(action, future));
+            if (isAlive) {
+                freeTask.signal();
+            } else if (taskQueue.size() == 1) {
+                cancelQueued();
             }
-            taskQueue.add(new Task<>(supplier, future));
-            freeTask.signal();
         } finally {
             lock.unlock();
+        }
+    }
+
+    private void cancelQueued() {
+        while (!taskQueue.isEmpty()) {
+            var task = taskQueue.element();
+            task.future.setError(new LightExecutionException("Thread pool has been shutdown"));
+            taskQueue.remove();
         }
     }
 
     @Override
     public void shutdown() {
         lock.lock();
-        for (Task<?> task: taskQueue) {
-            task.future.setError(new LightExecutionException("Thread pool has been shutdown"));
+        try {
+            isAlive = false;
+            cancelQueued();
+        } finally {
+            lock.unlock();
         }
-        isAlive = false;
-        taskQueue.clear();
-        lock.unlock();
-        for (Thread thread: pool) {
+        for (Thread thread : pool) {
             thread.interrupt();
         }
-        for (Thread thread: pool) {
-            try {
-                thread.join();
-            } catch (Exception _) {}
+        if (pool.contains(Thread.currentThread())) {
+            return;
+        }
+        boolean interrupted = false;
+        for (Thread thread : pool) {
+            while (thread.isAlive()) {
+                try {
+                    thread.join();
+                } catch (InterruptedException ex) {
+                    interrupted = true;
+                }
+            }
+        }
+        if (interrupted) {
+            Thread.currentThread().interrupt();
         }
     }
 
@@ -95,10 +117,6 @@ public class ThreadPoolImpl implements ThreadPool {
         return pool.size();
     }
 
-    private <R> void runTask(Task<R> task) {
-        R result = task.supplier.get();
-        task.future.setValue(result);
+    private record Task(Runnable action, LightFutureImpl<?> future) {
     }
-
-    private record Task<T>(Supplier<? extends T> supplier, LightFutureImpl<T> future) { }
 }
