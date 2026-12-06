@@ -2,11 +2,13 @@ package ru.itmo;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -79,7 +81,7 @@ class ThreadPoolImplTest {
     @Test
     void testSupplierExceptionWrappedInLightExecutionException() {
         pool = new ThreadPoolImpl(2);
-        IllegalArgumentException cause = new IllegalArgumentException("boom");
+        IllegalArgumentException cause = new IllegalArgumentException();
         LightFuture<String> future = pool.submit(() -> {
             throw cause;
         });
@@ -136,7 +138,6 @@ class ThreadPoolImplTest {
 
     @Test
     void testThenApplyDoesNotOccupyWorkerThreadWhileWaiting() throws Exception {
-        // Пул всего из 1 потока!
         pool = new ThreadPoolImpl(1);
         CountDownLatch firstStarted = new CountDownLatch(1);
         CountDownLatch allowFirstToFinish = new CountDownLatch(1);
@@ -166,7 +167,7 @@ class ThreadPoolImplTest {
     @Test
     void testThenApplyPropagatesException() {
         pool = new ThreadPoolImpl(2);
-        RuntimeException rootError = new RuntimeException("root fail");
+        RuntimeException rootError = new RuntimeException();
 
         LightFuture<Integer> root = pool.submit(() -> {
             throw rootError;
@@ -206,4 +207,111 @@ class ThreadPoolImplTest {
         assertEquals(1, executedCount.get());
         assertTrue(running.isReady());
     }
+
+    @Test
+    void testThenApplyFunctionThrowsException() {
+        pool = new ThreadPoolImpl(2);
+        IllegalStateException transformError = new IllegalStateException();
+
+        LightFuture<Integer> root = pool.submit(() -> 42);
+        LightFuture<String> next = root.thenApply(x -> {
+            throw transformError;
+        });
+
+        LightExecutionException ex = assertThrows(LightExecutionException.class, next::get);
+        assertSame(transformError, ex.getCause());
+        assertTrue(next.isReady());
+    }
+
+    @Test
+    void testSubmitAndThenApplyAfterShutdown() throws Exception {
+        pool = new ThreadPoolImpl(1);
+        CountDownLatch started = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+
+        final LightFuture<Integer> running = pool.submit(() -> {
+            started.countDown();
+            try {
+                release.await();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            return 1;
+        });
+
+        assertTrue(started.await(2, TimeUnit.SECONDS));
+        pool.shutdown();
+
+        LightFuture<Integer> afterShutdown = pool.submit(() -> 2);
+        assertThrows(LightExecutionException.class, afterShutdown::get);
+
+        LightFuture<Integer> dependentAfterShutdown = running.thenApply(x -> x + 1);
+        assertThrows(LightExecutionException.class, dependentAfterShutdown::get);
+    }
+
+    @Test
+    void testLongThenApplyChainOnSingleThread() throws Exception {
+        pool = new ThreadPoolImpl(1);
+        LightFuture<Integer> current = pool.submit(() -> 0);
+
+        for (int i = 0; i < 20; i++) {
+            current = current.thenApply(x -> x + 1);
+        }
+
+        assertEquals(20, current.get());
+    }
+
+    @Test
+    void testConcurrentThenApplySubscriptions() throws Exception {
+        pool = new ThreadPoolImpl(2);
+        CountDownLatch gate = new CountDownLatch(1);
+
+        LightFuture<Integer> root = pool.submit(() -> {
+            try {
+                gate.await();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            return 10;
+        });
+
+        int subscribers = 8;
+        CountDownLatch readyToSubscribe = new CountDownLatch(subscribers);
+        List<LightFuture<Integer>> results = Collections.synchronizedList(new ArrayList<>());
+        List<Thread> threads = new ArrayList<>();
+
+        for (int i = 0; i < subscribers; i++) {
+            int delta = i;
+            Thread t = new Thread(() -> {
+                readyToSubscribe.countDown();
+                results.add(root.thenApply(x -> x + delta));
+            });
+            threads.add(t);
+            t.start();
+        }
+
+        assertTrue(readyToSubscribe.await(2, TimeUnit.SECONDS));
+        gate.countDown();
+        for (Thread t : threads) {
+            t.join(1000);
+        }
+
+        assertEquals(subscribers, results.size());
+        int sum = 0;
+        for (LightFuture<Integer> f : results) {
+            sum += f.get();
+        }
+        assertEquals(108, sum);
+    }
+
+    @Test
+    void testNullResultThrowsLightExecutionException() {
+        pool = new ThreadPoolImpl(1);
+        LightFuture<Object> future = pool.submit(() -> null);
+
+        LightExecutionException ex = assertThrows(LightExecutionException.class, future::get);
+        assertInstanceOf(NullPointerException.class, ex.getCause());
+    }
+
+
 }
