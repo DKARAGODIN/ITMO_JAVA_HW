@@ -182,6 +182,9 @@ public class ThreadPoolImpl implements ThreadPool {
     private final AtomicBoolean shutdown;
 
     public ThreadPoolImpl(int cnt) {
+        if (cnt <= 0) {
+            throw new IllegalArgumentException("What do you want do to with non-positive count of workers?");
+        }
         storage = new ArrayList<>(cnt);
         mtx = new ReentrantLock();
         threadWaitCondition = mtx.newCondition();
