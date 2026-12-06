@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+<rect width="100%" height="100%" fill="white"/>
+<style>text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #222; }</style>
+<text x="600.0" y="36" text-anchor="middle" font-size="23" font-weight="bold">Стоимость обработки ошибки при малой глубине стека</text>
+<line x1="100" y1="590.00" x2="920" y2="590.00" stroke="#dddddd"/>
+<text x="88" y="595.00" text-anchor="end" font-size="14">0.00</text>
+<line x1="100" y1="488.00" x2="920" y2="488.00" stroke="#dddddd"/>
+<text x="88" y="493.00" text-anchor="end" font-size="14">700</text>
+<line x1="100" y1="386.00" x2="920" y2="386.00" stroke="#dddddd"/>
+<text x="88" y="391.00" text-anchor="end" font-size="14">1 400</text>
+<line x1="100" y1="284.00" x2="920" y2="284.00" stroke="#dddddd"/>
+<text x="88" y="289.00" text-anchor="end" font-size="14">2 100</text>
+<line x1="100" y1="182.00" x2="920" y2="182.00" stroke="#dddddd"/>
+<text x="88" y="187.00" text-anchor="end" font-size="14">2 800</text>
+<line x1="100" y1="80.00" x2="920" y2="80.00" stroke="#dddddd"/>
+<text x="88" y="85.00" text-anchor="end" font-size="14">3 500</text>
+<line x1="100" y1="80" x2="100" y2="590" stroke="#555"/>
+<line x1="100" y1="590" x2="920" y2="590" stroke="#555"/>
+<text x="510.0" y="656" text-anchor="middle" font-size="17">Глубина стека (кадры)</text>
+<text x="24" y="335.0" text-anchor="middle" font-size="17" transform="rotate(-90 24 335.0)">Среднее время, нс/оп</text>
+<text x="236.67" y="620" text-anchor="middle" font-size="16">0</text>
+<text x="510.00" y="620" text-anchor="middle" font-size="16">1</text>
+<text x="783.33" y="620" text-anchor="middle" font-size="16">10</text>
+<polyline points="236.67,589.40 510.00,589.23 783.33,587.08" fill="none" stroke="#222222" stroke-width="2.5"/>
+<line x1="236.67" y1="589.41" x2="236.67" y2="589.40" stroke="#222222" stroke-width="1.5"/>
+<line x1="232.67" y1="589.41" x2="240.67" y2="589.41" stroke="#222222"/>
+<line x1="232.67" y1="589.40" x2="240.67" y2="589.40" stroke="#222222"/>
+<circle cx="236.67" cy="589.40" r="5" fill="#222222"/>
+<line x1="510.00" y1="589.24" x2="510.00" y2="589.22" stroke="#222222" stroke-width="1.5"/>
+<line x1="506.00" y1="589.24" x2="514.00" y2="589.24" stroke="#222222"/>
+<line x1="506.00" y1="589.22" x2="514.00" y2="589.22" stroke="#222222"/>
+<circle cx="510.00" cy="589.23" r="5" fill="#222222"/>
+<line x1="783.33" y1="587.24" x2="783.33" y2="586.93" stroke="#222222" stroke-width="1.5"/>
+<line x1="779.33" y1="587.24" x2="787.33" y2="587.24" stroke="#222222"/>
+<line x1="779.33" y1="586.93" x2="787.33" y2="586.93" stroke="#222222"/>
+<circle cx="783.33" cy="587.08" r="5" fill="#222222"/>
+<line x1="948" y1="115" x2="982" y2="115" stroke="#222222" stroke-width="3"/>
+<circle cx="965" cy="115" r="5" fill="#222222"/>
+<text x="994" y="120" font-size="15">Код ошибки</text>
+<polyline points="236.67,380.42 510.00,335.66 783.33,158.19" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<line x1="236.67" y1="394.46" x2="236.67" y2="366.39" stroke="#d62728" stroke-width="1.5"/>
+<line x1="232.67" y1="394.46" x2="240.67" y2="394.46" stroke="#d62728"/>
+<line x1="232.67" y1="366.39" x2="240.67" y2="366.39" stroke="#d62728"/>
+<circle cx="236.67" cy="380.42" r="5" fill="#d62728"/>
+<line x1="510.00" y1="376.36" x2="510.00" y2="294.96" stroke="#d62728" stroke-width="1.5"/>
+<line x1="506.00" y1="376.36" x2="514.00" y2="376.36" stroke="#d62728"/>
+<line x1="506.00" y1="294.96" x2="514.00" y2="294.96" stroke="#d62728"/>
+<circle cx="510.00" cy="335.66" r="5" fill="#d62728"/>
+<line x1="783.33" y1="222.09" x2="783.33" y2="94.30" stroke="#d62728" stroke-width="1.5"/>
+<line x1="779.33" y1="222.09" x2="787.33" y2="222.09" stroke="#d62728"/>
+<line x1="779.33" y1="94.30" x2="787.33" y2="94.30" stroke="#d62728"/>
+<circle cx="783.33" cy="158.19" r="5" fill="#d62728"/>
+<line x1="948" y1="155" x2="982" y2="155" stroke="#d62728" stroke-width="3"/>
+<circle cx="965" cy="155" r="5" fill="#d62728"/>
+<text x="994" y="160" font-size="15">Новое, со стектрейсом</text>
+<polyline points="236.67,574.67 510.00,559.20 783.33,429.85" fill="none" stroke="#ff7f0e" stroke-width="2.5"/>
+<line x1="236.67" y1="575.20" x2="236.67" y2="574.13" stroke="#ff7f0e" stroke-width="1.5"/>
+<line x1="232.67" y1="575.20" x2="240.67" y2="575.20" stroke="#ff7f0e"/>
+<line x1="232.67" y1="574.13" x2="240.67" y2="574.13" stroke="#ff7f0e"/>
+<circle cx="236.67" cy="574.67" r="5" fill="#ff7f0e"/>
+<line x1="510.00" y1="560.06" x2="510.00" y2="558.33" stroke="#ff7f0e" stroke-width="1.5"/>
+<line x1="506.00" y1="560.06" x2="514.00" y2="560.06" stroke="#ff7f0e"/>
+<line x1="506.00" y1="558.33" x2="514.00" y2="558.33" stroke="#ff7f0e"/>
+<circle cx="510.00" cy="559.20" r="5" fill="#ff7f0e"/>
+<line x1="783.33" y1="437.80" x2="783.33" y2="421.90" stroke="#ff7f0e" stroke-width="1.5"/>
+<line x1="779.33" y1="437.80" x2="787.33" y2="437.80" stroke="#ff7f0e"/>
+<line x1="779.33" y1="421.90" x2="787.33" y2="421.90" stroke="#ff7f0e"/>
+<circle cx="783.33" cy="429.85" r="5" fill="#ff7f0e"/>
+<line x1="948" y1="195" x2="982" y2="195" stroke="#ff7f0e" stroke-width="3"/>
+<circle cx="965" cy="195" r="5" fill="#ff7f0e"/>
+<text x="994" y="200" font-size="15">Новое, без стектрейса</text>
+<polyline points="236.67,576.90 510.00,561.93 783.33,447.68" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<line x1="236.67" y1="577.33" x2="236.67" y2="576.48" stroke="#1f77b4" stroke-width="1.5"/>
+<line x1="232.67" y1="577.33" x2="240.67" y2="577.33" stroke="#1f77b4"/>
+<line x1="232.67" y1="576.48" x2="240.67" y2="576.48" stroke="#1f77b4"/>
+<circle cx="236.67" cy="576.90" r="5" fill="#1f77b4"/>
+<line x1="510.00" y1="562.35" x2="510.00" y2="561.52" stroke="#1f77b4" stroke-width="1.5"/>
+<line x1="506.00" y1="562.35" x2="514.00" y2="562.35" stroke="#1f77b4"/>
+<line x1="506.00" y1="561.52" x2="514.00" y2="561.52" stroke="#1f77b4"/>
+<circle cx="510.00" cy="561.93" r="5" fill="#1f77b4"/>
+<line x1="783.33" y1="449.39" x2="783.33" y2="445.98" stroke="#1f77b4" stroke-width="1.5"/>
+<line x1="779.33" y1="449.39" x2="787.33" y2="449.39" stroke="#1f77b4"/>
+<line x1="779.33" y1="445.98" x2="787.33" y2="445.98" stroke="#1f77b4"/>
+<circle cx="783.33" cy="447.68" r="5" fill="#1f77b4"/>
+<line x1="948" y1="235" x2="982" y2="235" stroke="#1f77b4" stroke-width="3"/>
+<circle cx="965" cy="235" r="5" fill="#1f77b4"/>
+<text x="994" y="240" font-size="15">Повторное, со стектрейсом</text>
+<polyline points="236.67,577.02 510.00,562.35 783.33,443.91" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<line x1="236.67" y1="577.14" x2="236.67" y2="576.90" stroke="#2ca02c" stroke-width="1.5"/>
+<line x1="232.67" y1="577.14" x2="240.67" y2="577.14" stroke="#2ca02c"/>
+<line x1="232.67" y1="576.90" x2="240.67" y2="576.90" stroke="#2ca02c"/>
+<circle cx="236.67" cy="577.02" r="5" fill="#2ca02c"/>
+<line x1="510.00" y1="563.12" x2="510.00" y2="561.59" stroke="#2ca02c" stroke-width="1.5"/>
+<line x1="506.00" y1="563.12" x2="514.00" y2="563.12" stroke="#2ca02c"/>
+<line x1="506.00" y1="561.59" x2="514.00" y2="561.59" stroke="#2ca02c"/>
+<circle cx="510.00" cy="562.35" r="5" fill="#2ca02c"/>
+<line x1="783.33" y1="445.02" x2="783.33" y2="442.80" stroke="#2ca02c" stroke-width="1.5"/>
+<line x1="779.33" y1="445.02" x2="787.33" y2="445.02" stroke="#2ca02c"/>
+<line x1="779.33" y1="442.80" x2="787.33" y2="442.80" stroke="#2ca02c"/>
+<circle cx="783.33" cy="443.91" r="5" fill="#2ca02c"/>
+<line x1="948" y1="275" x2="982" y2="275" stroke="#2ca02c" stroke-width="3"/>
+<circle cx="965" cy="275" r="5" fill="#2ca02c"/>
+<text x="994" y="280" font-size="15">Повторное, без стектрейса</text>
+</svg>
