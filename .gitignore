@@ -3,6 +3,7 @@
 .build/
 .output/
 .claude/
+.vscode/
 */build/
 build/
 out/
