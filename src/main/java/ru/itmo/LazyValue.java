@@ -3,6 +3,16 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+
+    private boolean computing;
+    private boolean recursionDetected;
+    private boolean ready;
+    private Thread computingThread;
+    private R value;
+    private Throwable failure;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +24,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,14 +53,80 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (this) {
+            while (true) {
+                if (ready) {
+                    return getResult();
+                }
+                if (computing) {
+                    if (computingThread == Thread.currentThread()) {
+                        handleRecursion();
+                        return getResult();
+                    }
+                    wait();
+                } else {
+                    computing = true;
+                    computingThread = Thread.currentThread();
+                    break;
+                }
+            }
+        }
+
+        R computedValue = null;
+        Throwable computedFailure = null;
+        try {
+            computedValue = supplier.get();
+        } catch (RuntimeException | Error e) {
+            computedFailure = e;
+        }
+
+        synchronized (this) {
+            if (!recursionDetected) {
+                value = computedValue;
+                failure = computedFailure;
+            }
+            ready = true;
+            computing = false;
+            computingThread = null;
+            notifyAll();
+            return getResult();
+        }
     }
 
     /**
      * Возвращает {@code true}, если вычисление значения завершилось (успешно или исключением),
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
-    public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+    public synchronized boolean isReady() {
+        return ready;
+    }
+
+    private void handleRecursion() {
+        if (recursionDetected) {
+            return;
+        }
+        recursionDetected = true;
+        if (onRecursion == null) {
+            failure = new RecursiveComputationException();
+            return;
+        }
+        try {
+            value = onRecursion.get();
+        } catch (RuntimeException | Error e) {
+            failure = e;
+        }
+    }
+
+    private R getResult() throws RecursiveComputationException {
+        if (failure instanceof RecursiveComputationException exception) {
+            throw exception;
+        }
+        if (failure instanceof RuntimeException exception) {
+            throw exception;
+        }
+        if (failure instanceof Error error) {
+            throw error;
+        }
+        return value;
     }
 }
