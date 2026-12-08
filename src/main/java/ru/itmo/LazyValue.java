@@ -3,6 +3,14 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+
+    private Thread owner;
+    private Result<R> result;
+    private Result<R> recursiveResult;
+    private boolean handlingRecursion;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +22,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,14 +51,79 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        Thread currentThread = Thread.currentThread();
+        boolean recursive;
+        synchronized (this) {
+            while (owner != null && owner != currentThread) {
+                wait();
+            }
+            if (result != null) {
+                return result.get();
+            }
+            recursive = owner == currentThread;
+            if (!recursive) {
+                owner = currentThread;
+            }
+        }
+
+        if (recursive) {
+            return getRecursiveResult();
+        }
+
+        Result<R> computed = compute(supplier);
+        synchronized (this) {
+            result = recursiveResult == null ? computed : recursiveResult;
+            recursiveResult = null;
+            owner = null;
+            notifyAll();
+            return result.get();
+        }
     }
 
     /**
      * Возвращает {@code true}, если вычисление значения завершилось (успешно или исключением),
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
-    public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+    public synchronized boolean isReady() {
+        return result != null;
+    }
+
+    private R getRecursiveResult() throws RecursiveComputationException {
+        if (handlingRecursion) {
+            throw new RecursiveComputationException();
+        }
+        if (recursiveResult == null) {
+            if (onRecursion == null) {
+                recursiveResult = new Result<>(null, new RecursiveComputationException());
+            } else {
+                handlingRecursion = true;
+                recursiveResult = compute(onRecursion);
+                handlingRecursion = false;
+            }
+        }
+        return recursiveResult.get();
+    }
+
+    private Result<R> compute(Supplier<R> action) {
+        try {
+            return new Result<>(action.get(), null);
+        } catch (RuntimeException | Error e) {
+            return new Result<>(null, e);
+        }
+    }
+
+    private record Result<R>(R value, Throwable error) {
+        private R get() throws RecursiveComputationException {
+            if (error instanceof RecursiveComputationException e) {
+                throw e;
+            }
+            if (error instanceof RuntimeException e) {
+                throw e;
+            }
+            if (error instanceof Error e) {
+                throw e;
+            }
+            return value;
+        }
     }
 }
