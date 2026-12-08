@@ -17,11 +17,25 @@ java -jar target/benchmark.jar MixedGetPutBenchmark -prof gc -rf json -rff mixed
 Проверялись размеры мапы `size` = `100`, `10 000`, `1 000 000` и доля записей `putPercent` = `10%`, `50%`, `90%`, `100%`. Ключи и значения созданы заранее, поэтому профилировщик `-prof gc` показал `gc.count = 0` и `gc.alloc.rate.norm < 0.01 B/op` -- аллокации и сборки мусора не влияли на замеры.
 
 ## Графики
-![Поиск существующего ключа](get_existing.png)
-![Поиск отсутствующего ключа](get_missing.png)
-![Смешанная нагрузка HashMap](mixed_get_put_hashmap.png)
-![Смешанная нагрузка ConcurrentHashMap](mixed_get_put_concurrent.png)
-![Смешанная нагрузка ConcurrentSkipListMap](mixed_get_put_skiblist.png)
+Поиск существующего ключа:
+
+![](get_existing.jpg)
+
+Поиск отсутствующего ключа:
+
+![](get_missing.jpg)
+
+Смешанная нагрузка HashMap:
+
+![](mixed_get_put_hashmap.jpg)
+
+Смешанная нагрузка ConcurrentHashMap:
+
+![](mixed_get_put_concurrent.jpg)
+
+Смешанная нагрузка ConcurrentSkipListMap:
+
+![](mixed_get_put_skiblist.jpg)
 
 ## Результаты
 
