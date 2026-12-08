@@ -58,7 +58,9 @@ public class MemoizedFunction<T, R> {
         synchronized (values) {
             value = values.computeIfAbsent(
                     argument,
-                    key -> new LazyValue<>(() -> function.apply(key), onRecursion == null ? null : () -> onRecursion.apply(key))
+                    key -> new LazyValue<>(
+                            () -> function.apply(key),
+                            onRecursion == null ? null : () -> onRecursion.apply(key))
             );
         }
         return value.get();
