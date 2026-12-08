@@ -3,6 +3,14 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+    private boolean computing;
+    private volatile boolean ready;
+    private R value;
+    private RuntimeException failure;
+    private boolean recurseFailure;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +22,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +51,50 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        if (!ready) {
+            compute();
+        }
+        if (recurseFailure) {
+            throw new RecursiveComputationException();
+        }
+        if (failure != null) {
+            throw failure;
+        }
+        return value;
+    }
+
+    private synchronized void compute() {
+        if (ready) {
+            return;
+        }
+        if (computing) {
+            if (onRecursion == null) {
+                recurseFailure = true;
+            } else {
+                evaluate(onRecursion);
+            }
+        } else {
+            computing = true;
+            try {
+                evaluate(supplier);
+            } finally {
+                computing = false;
+            }
+        }
+        ready = true;
+    }
+
+    private void evaluate(Supplier<R> source) {
+        try {
+            R result = source.get();
+            if (!ready) {
+                value = result;
+            }
+        } catch (RuntimeException e) {
+            if (!ready) {
+                failure = e;
+            }
+        }
     }
 
     /**
@@ -50,6 +102,6 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        return ready;
     }
 }
