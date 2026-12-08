@@ -3,6 +3,17 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+    private boolean computing;
+    private boolean ready;
+    private Thread computingThread;
+    private R value;
+    private Throwable failure;
+    private boolean recursionOutcomeSet;
+    private R recursionValue;
+    private Throwable recursionFailure;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -15,6 +26,8 @@ public class LazyValue<R> {
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
         // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +55,51 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        Thread currentThread = Thread.currentThread();
+        while (true) {
+            synchronized (this) {
+                if (ready) {
+                    return getOutcome(value, failure);
+                }
+                if (!computing) {
+                    computing = true;
+                    computingThread = currentThread;
+                    break;
+                }
+                if (computingThread == currentThread) {
+                    if (recursionOutcomeSet) {
+                        return getOutcome(recursionValue, recursionFailure);
+                    }
+                } else {
+                    wait();
+                    continue;
+                }
+            }
+            return computeRecursionOutcome();
+        }
+
+        R computedValue = null;
+        Throwable computedFailure = null;
+        try {
+            computedValue = supplier.get();
+        } catch (RuntimeException | Error exception) {
+            computedFailure = exception;
+        }
+
+        synchronized (this) {
+            if (recursionOutcomeSet) {
+                value = recursionValue;
+                failure = recursionFailure;
+            } else {
+                value = computedValue;
+                failure = computedFailure;
+            }
+            ready = true;
+            computing = false;
+            computingThread = null;
+            notifyAll();
+            return getOutcome(value, failure);
+        }
     }
 
     /**
@@ -50,6 +107,44 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (this) {
+            return ready;
+        }
+    }
+
+    private R computeRecursionOutcome() throws RecursiveComputationException {
+        R computedValue = null;
+        Throwable computedFailure = null;
+        try {
+            if (onRecursion == null) {
+                computedFailure = new RecursiveComputationException();
+            } else {
+                computedValue = onRecursion.get();
+            }
+        } catch (RuntimeException | Error exception) {
+            computedFailure = exception;
+        }
+
+        synchronized (this) {
+            if (!recursionOutcomeSet) {
+                recursionValue = computedValue;
+                recursionFailure = computedFailure;
+                recursionOutcomeSet = true;
+            }
+            return getOutcome(recursionValue, recursionFailure);
+        }
+    }
+
+    private R getOutcome(R result, Throwable exception) throws RecursiveComputationException {
+        if (exception instanceof RecursiveComputationException recursiveException) {
+            throw recursiveException;
+        }
+        if (exception instanceof RuntimeException runtimeException) {
+            throw runtimeException;
+        }
+        if (exception instanceof Error error) {
+            throw error;
+        }
+        return result;
     }
 }

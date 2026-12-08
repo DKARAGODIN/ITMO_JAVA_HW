@@ -1,8 +1,14 @@
 package ru.itmo;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 public class MemoizedFunction<T, R> {
+    private final Function<T, R> function;
+    private final Function<T, R> onRecursion;
+    private final Map<T, LazyValue<R>> values = new HashMap<>();
+
     public MemoizedFunction(Function<T, R> function) {
         this(function, null);
     }
@@ -15,6 +21,8 @@ public class MemoizedFunction<T, R> {
      */
     public MemoizedFunction(Function<T, R> function, Function<T, R> onRecursion) {
         // TODO
+        this.function = function;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -47,7 +55,7 @@ public class MemoizedFunction<T, R> {
      * {@code apply} может бросить {@code InterruptedException}, но не обязан.
      */
     public R apply(T argument) throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        return getValue(argument).get();
     }
 
     /**
@@ -56,6 +64,18 @@ public class MemoizedFunction<T, R> {
      * не запускает.
      */
     public boolean isComputedAt(T argument) {
-        throw new UnsupportedOperationException("TODO");
+        LazyValue<R> lazyValue;
+        synchronized (values) {
+            lazyValue = values.get(argument);
+        }
+        return lazyValue != null && lazyValue.isReady();
+    }
+
+    private LazyValue<R> getValue(T argument) {
+        synchronized (values) {
+            return values.computeIfAbsent(argument, key -> new LazyValue<>(
+                    () -> function.apply(argument),
+                    onRecursion == null ? null : () -> onRecursion.apply(argument)));
+        }
     }
 }
