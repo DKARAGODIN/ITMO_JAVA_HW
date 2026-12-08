@@ -3,6 +3,13 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Object monitor = new Object();
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+    private Thread computingThread;
+    private Outcome<R> outcome;
+    private boolean ready;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +21,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +50,31 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        Thread currentThread = Thread.currentThread();
+        boolean shouldCompute = false;
+        synchronized (monitor) {
+            while (!ready) {
+                if (computingThread == currentThread) {
+                    if (outcome != null) {
+                        return outcome.get();
+                    }
+                    break;
+                }
+                if (computingThread == null) {
+                    computingThread = currentThread;
+                    shouldCompute = true;
+                    break;
+                }
+                monitor.wait();
+            }
+            if (ready) {
+                return outcome.get();
+            }
+        }
+        if (shouldCompute) {
+            return compute();
+        }
+        return getRecursiveOutcome();
     }
 
     /**
@@ -50,6 +82,76 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (monitor) {
+            return ready;
+        }
+    }
+
+    private R compute() throws RecursiveComputationException {
+        Outcome<R> computedOutcome;
+        try {
+            computedOutcome = Outcome.success(supplier.get());
+        } catch (RuntimeException | Error e) {
+            computedOutcome = Outcome.failure(e);
+        }
+        synchronized (monitor) {
+            if (outcome == null) {
+                outcome = computedOutcome;
+            }
+            ready = true;
+            computingThread = null;
+            monitor.notifyAll();
+            return outcome.get();
+        }
+    }
+
+    private R getRecursiveOutcome() throws RecursiveComputationException {
+        Outcome<R> recursiveOutcome;
+        if (onRecursion == null) {
+            recursiveOutcome = Outcome.failure(new RecursiveComputationException());
+        } else {
+            try {
+                recursiveOutcome = Outcome.success(onRecursion.get());
+            } catch (RuntimeException | Error e) {
+                recursiveOutcome = Outcome.failure(e);
+            }
+        }
+        synchronized (monitor) {
+            if (outcome == null) {
+                outcome = recursiveOutcome;
+            }
+            return outcome.get();
+        }
+    }
+
+    private static final class Outcome<R> {
+        private final R value;
+        private final Throwable failure;
+
+        private Outcome(R value, Throwable failure) {
+            this.value = value;
+            this.failure = failure;
+        }
+
+        private static <R> Outcome<R> success(R value) {
+            return new Outcome<>(value, null);
+        }
+
+        private static <R> Outcome<R> failure(Throwable failure) {
+            return new Outcome<>(null, failure);
+        }
+
+        private R get() throws RecursiveComputationException {
+            if (failure instanceof RecursiveComputationException exception) {
+                throw exception;
+            }
+            if (failure instanceof RuntimeException exception) {
+                throw exception;
+            }
+            if (failure instanceof Error exception) {
+                throw exception;
+            }
+            return value;
+        }
     }
 }
