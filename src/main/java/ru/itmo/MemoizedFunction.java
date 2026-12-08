@@ -3,11 +3,13 @@ package ru.itmo;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class MemoizedFunction<T, R> {
     private static final Object NULL_KEY = new Object();
 
     private final Function<T, R> function;
+    private final Function<T, R> onRecursion;
     private final ConcurrentHashMap<Object, LazyValue<R>> cache = new ConcurrentHashMap<>();
 
     public MemoizedFunction(Function<T, R> function) {
@@ -22,6 +24,7 @@ public class MemoizedFunction<T, R> {
      */
     public MemoizedFunction(Function<T, R> function, Function<T, R> onRecursion) {
         this.function = Objects.requireNonNull(function, "function");
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -55,8 +58,7 @@ public class MemoizedFunction<T, R> {
      */
     public R apply(T argument) throws RecursiveComputationException, InterruptedException {
         Object key = toKey(argument);
-        LazyValue<R> lazy = cache.computeIfAbsent(
-                key, k -> new LazyValue<>(() -> function.apply(argument)));
+        LazyValue<R> lazy = cache.computeIfAbsent(key, k -> createLazyValue(argument));
         return lazy.get();
     }
 
@@ -68,6 +70,13 @@ public class MemoizedFunction<T, R> {
     public boolean isComputedAt(T argument) {
         LazyValue<R> lazy = cache.get(toKey(argument));
         return lazy != null && lazy.isReady();
+    }
+
+    private LazyValue<R> createLazyValue(T argument) {
+        Supplier<R> supplier = () -> function.apply(argument);
+        Supplier<R> recursionSupplier =
+                onRecursion == null ? null : () -> onRecursion.apply(argument);
+        return new LazyValue<>(supplier, recursionSupplier);
     }
 
     private static Object toKey(Object argument) {

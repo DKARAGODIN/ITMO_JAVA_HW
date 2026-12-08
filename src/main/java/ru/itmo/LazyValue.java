@@ -5,12 +5,13 @@ import java.util.function.Supplier;
 
 public class LazyValue<R> {
     private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
     private final Object lock = new Object();
 
     private volatile boolean ready;
-    private boolean inProgress;
+    private Thread ownerThread;
     private R value;
-    private RuntimeException exception;
+    private Throwable exception;
 
 
     public LazyValue(Supplier<R> supplier) {
@@ -25,6 +26,7 @@ public class LazyValue<R> {
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
         this.supplier = Objects.requireNonNull(supplier, "supplier");
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -57,28 +59,44 @@ public class LazyValue<R> {
         }
 
         synchronized (lock) {
-            while (!ready && inProgress) {
+            while (!ready && ownerThread != null && ownerThread != Thread.currentThread()) {
                 lock.wait();
             }
             if (ready) {
                 return returnOrThrow();
             }
-            inProgress = true;
+            if (ownerThread == Thread.currentThread()) {
+                if (onRecursion == null) {
+                    exception = new RecursiveComputationException();
+                    ready = true;
+                    return returnOrThrow();
+                }
+                try {
+                    value = onRecursion.get();
+                } catch (Throwable t) {
+                    exception = t;
+                }
+                ready = true;
+                return returnOrThrow();
+            }
+            ownerThread = Thread.currentThread();
         }
 
         R computedValue = null;
-        RuntimeException computedException = null;
+        Throwable computedException = null;
         try {
             computedValue = supplier.get();
-        } catch (RuntimeException e) {
-            computedException = e;
+        } catch (Throwable t) {
+            computedException = t;
         }
 
         synchronized (lock) {
-            value = computedValue;
-            exception = computedException;
-            ready = true;
-            inProgress = false;
+            if (!ready) {
+                value = computedValue;
+                exception = computedException;
+                ready = true;
+            }
+            ownerThread = null;
             lock.notifyAll();
             return returnOrThrow();
         }
@@ -92,10 +110,13 @@ public class LazyValue<R> {
         return ready;
     }
 
-    private R returnOrThrow() {
-        if (exception != null) {
-            throw exception;
-        }
-        return value;
+    private R returnOrThrow() throws RecursiveComputationException {
+        return switch (exception) {
+            case null -> value;
+            case RecursiveComputationException rce -> throw rce;
+            case RuntimeException re -> throw re;
+            case Error err -> throw err;
+            default -> throw new IllegalStateException("Unexpected", exception);
+        };
     }
 }
