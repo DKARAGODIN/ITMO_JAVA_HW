@@ -3,6 +3,21 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Object lock = new Object();
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+    private volatile State state = State.NEW;
+    private R value;
+    private Throwable failure;
+
+    private enum State {
+        NEW,
+        COMPUTING,
+        HANDLING_RECURSION,
+        RECURSION_RESOLVED,
+        READY
+    }
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +29,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +58,18 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (lock) {
+            switch (state) {
+                case NEW -> compute();
+                case COMPUTING -> resolveRecursion();
+                case HANDLING_RECURSION -> throw new RecursiveComputationException();
+                case RECURSION_RESOLVED, READY -> {
+                    // The outcome is already stored.
+                }
+                default -> throw new AssertionError(state);
+            }
+            return result();
+        }
     }
 
     /**
@@ -50,6 +77,50 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        return state == State.READY;
+    }
+
+    private void compute() {
+        state = State.COMPUTING;
+        try {
+            R computed = supplier.get();
+            if (state == State.COMPUTING) {
+                value = computed;
+            }
+        } catch (RuntimeException | Error e) {
+            if (state == State.COMPUTING) {
+                failure = e;
+            }
+        } finally {
+            state = State.READY;
+        }
+    }
+
+    private void resolveRecursion() {
+        state = State.HANDLING_RECURSION;
+        try {
+            if (onRecursion == null) {
+                failure = new RecursiveComputationException();
+            } else {
+                value = onRecursion.get();
+            }
+        } catch (RuntimeException | Error e) {
+            failure = e;
+        } finally {
+            state = State.RECURSION_RESOLVED;
+        }
+    }
+
+    private R result() throws RecursiveComputationException {
+        if (failure instanceof RecursiveComputationException exception) {
+            throw exception;
+        }
+        if (failure instanceof RuntimeException exception) {
+            throw exception;
+        }
+        if (failure instanceof Error error) {
+            throw error;
+        }
+        return value;
     }
 }
