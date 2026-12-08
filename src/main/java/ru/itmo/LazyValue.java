@@ -1,8 +1,30 @@
 package ru.itmo;
 
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+
+    private enum State {
+        FST,
+        SND,
+        THR
+    }
+
+    private final Supplier<R> supplier;
+    private final Lock mtx;
+    private R value;
+    private RuntimeException exception;
+    private final Condition cv;
+    private final AtomicReference<State> status;
+    private final Supplier<R> onRecursion;
+    private Thread owner;
+    private boolean handlingRecursion;
+    private RecursiveComputationException recursionException;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +36,13 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.mtx = new ReentrantLock();
+        cv = mtx.newCondition();
+        status = new AtomicReference<>(State.FST);
+        this.supplier = supplier;
+        value = null;
+        exception = null;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +70,73 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        if (status.get() == State.THR) {
+            return valueOr();
+        }
+
+        mtx.lockInterruptibly();
+        try {
+            while (status.get() == State.SND && owner != Thread.currentThread()) {
+                cv.await();
+            }
+
+            if (status.compareAndSet(State.FST, State.SND)) {
+                owner = Thread.currentThread();
+                try {
+                    compute(supplier);
+                } finally {
+                    owner = null;
+                    status.compareAndSet(State.SND, State.FST);
+                    cv.signalAll();
+                }
+            } else if (status.get() == State.SND) {
+                if (onRecursion == null || handlingRecursion) {
+                    recursionException = new RecursiveComputationException();
+                    status.set(State.THR);
+                } else {
+                    handlingRecursion = true;
+                    try {
+                        compute(onRecursion);
+                    } finally {
+                        handlingRecursion = false;
+                    }
+                }
+                cv.signalAll();
+            }
+
+            return valueOr();
+        } finally {
+            mtx.unlock();
+        }
+    }
+
+    private R valueOr() throws RecursiveComputationException {
+        if (recursionException != null) {
+            throw recursionException;
+        }
+        if (exception != null) {
+            throw exception;
+        }
+        return value;
+    }
+
+    private void compute(Supplier<R> computation) {
+        R result = null;
+        RuntimeException failure = null;
+        mtx.unlock();
+        try {
+            result = computation.get();
+        } catch (RuntimeException e) {
+            failure = e;
+        } finally {
+            mtx.lock();
+        }
+
+        if (status.get() == State.SND) {
+            value = result;
+            exception = failure;
+            status.set(State.THR);
+        }
     }
 
     /**
@@ -50,6 +144,6 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        return status.get() == State.THR;
     }
 }
