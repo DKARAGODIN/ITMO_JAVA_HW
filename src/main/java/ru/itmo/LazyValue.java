@@ -1,8 +1,17 @@
 package ru.itmo;
 
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+    private final AtomicReference<Thread> owner = new AtomicReference<>();
+    private final CountDownLatch done = new CountDownLatch(1);
+    private volatile Outcome<R> outcome;
+    private Outcome<R> recursionOutcome;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +23,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +52,21 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        Outcome<R> result = outcome;
+        if (result == null) {
+            Thread current = Thread.currentThread();
+            if (owner.compareAndSet(null, current)) {
+                result = compute();
+            } else if (owner.get() == current) {
+                // Вычисление ещё не закончено (иначе outcome уже был бы виден), а мы его владелец,
+                // значит, вычисление вызвало get у самого себя.
+                result = handleRecursion();
+            } else {
+                done.await();
+                result = outcome;
+            }
+        }
+        return result.get();
     }
 
     /**
@@ -50,6 +74,60 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        return outcome != null;
+    }
+
+    private Outcome<R> compute() {
+        Outcome<R> result;
+        try {
+            R value = supplier.get();
+            result = Outcome.ofValue(value);
+        } catch (RuntimeException | Error e) {
+            result = Outcome.ofFailure(e);
+        }
+        if (recursionOutcome != null) {
+            // Результат рекурсивного вызова становится результатом всего вычисления.
+            result = recursionOutcome;
+        }
+        outcome = result;
+        done.countDown();
+        return result;
+    }
+
+    private Outcome<R> handleRecursion() {
+        if (recursionOutcome == null) {
+            // Заглушка на случай, если сам onRecursion рекурсивно вызовет get.
+            recursionOutcome = Outcome.ofFailure(new RecursiveComputationException());
+            if (onRecursion != null) {
+                try {
+                    recursionOutcome = Outcome.ofValue(onRecursion.get());
+                } catch (RuntimeException | Error e) {
+                    recursionOutcome = Outcome.ofFailure(e);
+                }
+            }
+        }
+        return recursionOutcome;
+    }
+
+    private record Outcome<R>(R value, Throwable failure) {
+        static <R> Outcome<R> ofValue(R value) {
+            return new Outcome<>(value, null);
+        }
+
+        static <R> Outcome<R> ofFailure(Throwable failure) {
+            return new Outcome<>(null, failure);
+        }
+
+        R get() throws RecursiveComputationException {
+            switch (failure) {
+                case null -> {
+                    return value;
+                }
+                case RecursiveComputationException e -> throw e;
+                case RuntimeException e -> throw e;
+                case Error e -> throw e;
+                default -> throw new IllegalStateException(failure);
+            }
+        }
     }
 }
