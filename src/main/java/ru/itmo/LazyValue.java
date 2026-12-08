@@ -1,8 +1,19 @@
 package ru.itmo;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+    private final Object lock = new Object();
+
+    private volatile boolean ready;
+    private Thread ownerThread;
+    private R value;
+    private Throwable exception;
+
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +25,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = Objects.requireNonNull(supplier, "supplier");
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +54,52 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        if (ready) {
+            return returnOrThrow();
+        }
+
+        synchronized (lock) {
+            while (!ready && ownerThread != null && ownerThread != Thread.currentThread()) {
+                lock.wait();
+            }
+            if (ready) {
+                return returnOrThrow();
+            }
+            if (ownerThread == Thread.currentThread()) {
+                if (onRecursion == null) {
+                    exception = new RecursiveComputationException();
+                    ready = true;
+                    return returnOrThrow();
+                }
+                try {
+                    value = onRecursion.get();
+                } catch (Throwable t) {
+                    exception = t;
+                }
+                ready = true;
+                return returnOrThrow();
+            }
+            ownerThread = Thread.currentThread();
+        }
+
+        R computedValue = null;
+        Throwable computedException = null;
+        try {
+            computedValue = supplier.get();
+        } catch (Throwable t) {
+            computedException = t;
+        }
+
+        synchronized (lock) {
+            if (!ready) {
+                value = computedValue;
+                exception = computedException;
+                ready = true;
+            }
+            ownerThread = null;
+            lock.notifyAll();
+            return returnOrThrow();
+        }
     }
 
     /**
@@ -50,6 +107,16 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        return ready;
+    }
+
+    private R returnOrThrow() throws RecursiveComputationException {
+        return switch (exception) {
+            case null -> value;
+            case RecursiveComputationException rce -> throw rce;
+            case RuntimeException re -> throw re;
+            case Error err -> throw err;
+            default -> throw new IllegalStateException("Unexpected", exception);
+        };
     }
 }
