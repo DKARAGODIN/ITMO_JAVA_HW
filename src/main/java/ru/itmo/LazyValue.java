@@ -3,6 +3,13 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Object lock = new Object();
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+    private volatile Result<R> result;
+    private boolean computing;
+    private Result<R> recursiveResult;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +21,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +50,24 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (lock) {
+            if (result != null) {
+                return result.get();
+            }
+            if (computing) {
+                return resolveRecursion().get();
+            }
+
+            computing = true;
+            try {
+                Result<R> suppliedResult = evaluate(supplier);
+                result = recursiveResult == null ? suppliedResult : recursiveResult;
+                return result.get();
+            } finally {
+                computing = false;
+                recursiveResult = null;
+            }
+        }
     }
 
     /**
@@ -50,6 +75,33 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        return result != null;
+    }
+
+    private interface Result<R> {
+        R get() throws RecursiveComputationException;
+    }
+
+    private Result<R> resolveRecursion() {
+        if (recursiveResult == null) {
+            recursiveResult = () -> {
+                throw new RecursiveComputationException();
+            };
+            if (onRecursion != null) {
+                recursiveResult = evaluate(onRecursion);
+            }
+        }
+        return recursiveResult;
+    }
+
+    private Result<R> evaluate(Supplier<R> computation) {
+        try {
+            R value = computation.get();
+            return () -> value;
+        } catch (RuntimeException | Error failure) {
+            return () -> {
+                throw failure;
+            };
+        }
     }
 }
