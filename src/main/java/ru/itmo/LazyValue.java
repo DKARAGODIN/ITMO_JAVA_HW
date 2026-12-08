@@ -1,8 +1,18 @@
 package ru.itmo;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Object lock = new Object();
+
+    private volatile boolean ready;
+    private boolean inProgress;
+    private R value;
+    private RuntimeException exception;
+
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +24,7 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
     /**
@@ -42,7 +52,36 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        if (ready) {
+            return returnOrThrow();
+        }
+
+        synchronized (lock) {
+            while (!ready && inProgress) {
+                lock.wait();
+            }
+            if (ready) {
+                return returnOrThrow();
+            }
+            inProgress = true;
+        }
+
+        R computedValue = null;
+        RuntimeException computedException = null;
+        try {
+            computedValue = supplier.get();
+        } catch (RuntimeException e) {
+            computedException = e;
+        }
+
+        synchronized (lock) {
+            value = computedValue;
+            exception = computedException;
+            ready = true;
+            inProgress = false;
+            lock.notifyAll();
+            return returnOrThrow();
+        }
     }
 
     /**
@@ -50,6 +89,13 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        return ready;
+    }
+
+    private R returnOrThrow() {
+        if (exception != null) {
+            throw exception;
+        }
+        return value;
     }
 }
