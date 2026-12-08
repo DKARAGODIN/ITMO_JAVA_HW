@@ -3,6 +3,22 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+
+    private boolean computing;
+    private boolean done;
+    private Thread owner;
+
+    private R value;
+    private RuntimeException runtimeFailure;
+    private RecursiveComputationException recursiveFailure;
+
+    private boolean recursionHandled;
+    private R recursionValue;
+    private RuntimeException recursionRuntimeFailure;
+    private RecursiveComputationException recursionRecursiveFailure;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +30,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +59,43 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (this) {
+            while (computing && owner != Thread.currentThread()) {
+                wait();
+            }
+            if (done) {
+                return result();
+            }
+            if (computing) {
+                return handleRecursion();
+            }
+            computing = true;
+            owner = Thread.currentThread();
+        }
+
+        R computedValue = null;
+        RuntimeException computedFailure = null;
+        try {
+            computedValue = supplier.get();
+        } catch (RuntimeException e) {
+            computedFailure = e;
+        } finally {
+            synchronized (this) {
+                if (recursionHandled) {
+                    value = recursionValue;
+                    runtimeFailure = recursionRuntimeFailure;
+                    recursiveFailure = recursionRecursiveFailure;
+                } else {
+                    value = computedValue;
+                    runtimeFailure = computedFailure;
+                }
+                computing = false;
+                owner = null;
+                done = true;
+                notifyAll();
+            }
+        }
+        return result();
     }
 
     /**
@@ -50,6 +103,40 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (this) {
+            return done;
+        }
+    }
+
+    private R handleRecursion() throws RecursiveComputationException {
+        if (!recursionHandled) {
+            recursionHandled = true;
+            if (onRecursion == null) {
+                recursionRecursiveFailure = new RecursiveComputationException();
+            } else {
+                try {
+                    recursionValue = onRecursion.get();
+                } catch (RuntimeException e) {
+                    recursionRuntimeFailure = e;
+                }
+            }
+        }
+        if (recursionRecursiveFailure != null) {
+            throw recursionRecursiveFailure;
+        }
+        if (recursionRuntimeFailure != null) {
+            throw recursionRuntimeFailure;
+        }
+        return recursionValue;
+    }
+
+    private R result() throws RecursiveComputationException {
+        if (recursiveFailure != null) {
+            throw recursiveFailure;
+        }
+        if (runtimeFailure != null) {
+            throw runtimeFailure;
+        }
+        return value;
     }
 }
