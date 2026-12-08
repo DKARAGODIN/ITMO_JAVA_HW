@@ -3,6 +3,14 @@ package ru.itmo;
 import java.util.function.Supplier;
 
 public class LazyValue<R> {
+    private final Supplier<R> supplier;
+    private final Supplier<R> onRecursion;
+    private final Object lock = new Object();
+    private volatile boolean ready;
+    private boolean computing;
+    private boolean handlingRecursion;
+    private Outcome<R> outcome;
+
     public LazyValue(Supplier<R> supplier) {
         this(supplier, null);
     }
@@ -14,7 +22,8 @@ public class LazyValue<R> {
      *     себя; может быть {@code null}
      */
     public LazyValue(Supplier<R> supplier, Supplier<R> onRecursion) {
-        // TODO
+        this.supplier = supplier;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -42,7 +51,9 @@ public class LazyValue<R> {
      * {@code get} может бросить {@code InterruptedException}, но не обязан.
      */
     public R get() throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (lock) {
+            return compute();
+        }
     }
 
     /**
@@ -50,6 +61,60 @@ public class LazyValue<R> {
      * иначе {@code false}. Сам вызов {@code isReady} вычисление не запускает.
      */
     public boolean isReady() {
-        throw new UnsupportedOperationException("TODO");
+        return ready;
+    }
+
+    private R compute() throws RecursiveComputationException {
+        if (outcome != null) {
+            return outcome.get();
+        }
+
+        if (computing) {
+            if (handlingRecursion) {
+                throw new RecursiveComputationException();
+            }
+
+            handlingRecursion = true;
+            outcome = onRecursion == null
+                    ? new Outcome<>(null, new RecursiveComputationException())
+                    : Outcome.evaluate(onRecursion);
+
+            return outcome.get();
+        }
+
+        computing = true;
+
+        try {
+            Outcome<R> result = Outcome.evaluate(supplier);
+            if (outcome == null) {
+                outcome = result;
+            }
+
+            return outcome.get();
+        } finally {
+            computing = false;
+            handlingRecursion = false;
+            ready = outcome != null;
+        }
+    }
+
+    private record Outcome<R>(R value, Throwable failure) {
+        private static <R> Outcome<R> evaluate(Supplier<R> supplier) {
+            try {
+                return new Outcome<>(supplier.get(), null);
+            } catch (RuntimeException | Error e) {
+                return new Outcome<>(null, e);
+            }
+        }
+
+        private R get() throws RecursiveComputationException {
+            return switch (failure) {
+                case null -> value;
+                case RecursiveComputationException e -> throw e;
+                case RuntimeException e -> throw e;
+                case Error e -> throw e;
+                default -> throw new AssertionError(failure);
+            };
+        }
     }
 }

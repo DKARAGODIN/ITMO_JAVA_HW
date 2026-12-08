@@ -1,8 +1,14 @@
 package ru.itmo;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 public class MemoizedFunction<T, R> {
+    private final Function<T, R> function;
+    private final Function<T, R> onRecursion;
+    private final Map<T, LazyValue<R>> values = new HashMap<>();
+
     public MemoizedFunction(Function<T, R> function) {
         this(function, null);
     }
@@ -11,10 +17,12 @@ public class MemoizedFunction<T, R> {
      * Создаёт мемоизированную функцию с обработкой рекурсивных вызовов (задание 3).
      *
      * @param onRecursion вызывается, если вычисление в точке рекурсивно вызывает {@code apply}
-     *     в той же точке; может быть {@code null}
+     *     в той же точке; получает аргумент, с которым точка была впервые добавлена в кеш;
+     *     может быть {@code null}
      */
     public MemoizedFunction(Function<T, R> function, Function<T, R> onRecursion) {
-        // TODO
+        this.function = function;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -47,7 +55,11 @@ public class MemoizedFunction<T, R> {
      * {@code apply} может бросить {@code InterruptedException}, но не обязан.
      */
     public R apply(T argument) throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        LazyValue<R> value;
+        synchronized (values) {
+            value = values.computeIfAbsent(argument, this::createValue);
+        }
+        return value.get();
     }
 
     /**
@@ -56,6 +68,15 @@ public class MemoizedFunction<T, R> {
      * не запускает.
      */
     public boolean isComputedAt(T argument) {
-        throw new UnsupportedOperationException("TODO");
+        synchronized (values) {
+            LazyValue<R> value = values.get(argument);
+            return value != null && value.isReady();
+        }
+    }
+
+    private LazyValue<R> createValue(T argument) {
+        return new LazyValue<>(
+                () -> function.apply(argument),
+                onRecursion == null ? null : () -> onRecursion.apply(argument));
     }
 }
