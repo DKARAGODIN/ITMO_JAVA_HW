@@ -142,25 +142,28 @@ public class MemoizedFunction<T, R> {
         private RecursiveComputationException recursiveComputationFailure;
 
         private R handleRecursion(T argument) throws RecursiveComputationException {
-            if (onRecursion == null) {
-                if (!hasRecursiveOutcome) {
-                    recursiveComputationFailure = new RecursiveComputationException();
-                    hasRecursiveOutcome = true;
+            if (hasRecursiveOutcome) {
+                if (recursiveComputationFailure != null) {
+                    throw recursiveComputationFailure;
                 }
+                if (recursiveRuntimeFailure != null) {
+                    throw recursiveRuntimeFailure;
+                }
+                return recursiveValue;
+            }
+            if (onRecursion == null) {
+                recursiveComputationFailure = new RecursiveComputationException();
+                hasRecursiveOutcome = true;
                 throw recursiveComputationFailure;
             }
             try {
                 R result = onRecursion.apply(argument);
-                if (!hasRecursiveOutcome) {
-                    recursiveValue = result;
-                    hasRecursiveOutcome = true;
-                }
+                recursiveValue = result;
+                hasRecursiveOutcome = true;
                 return result;
             } catch (RuntimeException e) {
-                if (!hasRecursiveOutcome) {
-                    recursiveRuntimeFailure = e;
-                    hasRecursiveOutcome = true;
-                }
+                recursiveRuntimeFailure = e;
+                hasRecursiveOutcome = true;
                 throw e;
             }
         }
