@@ -1,8 +1,19 @@
 package ru.itmo;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 public class MemoizedFunction<T, R> {
+    private static final int NEW = 0;
+    private static final int COMPUTING = 1;
+    private static final int DONE = 2;
+
+    private final Function<T, R> function;
+    private final Function<T, R> onRecursion;
+    private final Object mapLock = new Object();
+    private final Map<T, Cell> cells = new HashMap<>();
+
     public MemoizedFunction(Function<T, R> function) {
         this(function, null);
     }
@@ -14,7 +25,8 @@ public class MemoizedFunction<T, R> {
      *     в той же точке; может быть {@code null}
      */
     public MemoizedFunction(Function<T, R> function, Function<T, R> onRecursion) {
-        // TODO
+        this.function = function;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -47,7 +59,56 @@ public class MemoizedFunction<T, R> {
      * {@code apply} может бросить {@code InterruptedException}, но не обязан.
      */
     public R apply(T argument) throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        Cell cell;
+        synchronized (mapLock) {
+            cell = cells.get(argument);
+            if (cell == null) {
+                cell = new Cell();
+                cells.put(argument, cell);
+            }
+        }
+
+        synchronized (cell) {
+            while (true) {
+                if (cell.state == DONE) {
+                    return cell.resultOrThrow();
+                }
+                if (cell.state == COMPUTING) {
+                    if (cell.computingThread == Thread.currentThread()) {
+                        return cell.handleRecursion(argument);
+                    }
+                    cell.wait();
+                    continue;
+                }
+                cell.state = COMPUTING;
+                cell.computingThread = Thread.currentThread();
+                break;
+            }
+        }
+
+        R result = null;
+        RuntimeException runtimeFailure = null;
+        try {
+            result = function.apply(argument);
+        } catch (RuntimeException e) {
+            runtimeFailure = e;
+        }
+
+        synchronized (cell) {
+            if (cell.hasRecursiveOutcome) {
+                cell.value = cell.recursiveValue;
+                cell.failure = cell.recursiveRuntimeFailure;
+                cell.recursiveFailure = cell.recursiveComputationFailure;
+            } else if (runtimeFailure != null) {
+                cell.failure = runtimeFailure;
+            } else {
+                cell.value = result;
+            }
+            cell.state = DONE;
+            cell.computingThread = null;
+            cell.notifyAll();
+            return cell.resultOrThrow();
+        }
     }
 
     /**
@@ -56,6 +117,62 @@ public class MemoizedFunction<T, R> {
      * не запускает.
      */
     public boolean isComputedAt(T argument) {
-        throw new UnsupportedOperationException("TODO");
+        Cell cell;
+        synchronized (mapLock) {
+            cell = cells.get(argument);
+        }
+        if (cell == null) {
+            return false;
+        }
+        synchronized (cell) {
+            return cell.state == DONE;
+        }
+    }
+
+    private class Cell {
+        private int state = NEW;
+        private Thread computingThread;
+        private R value;
+        private RuntimeException failure;
+        private RecursiveComputationException recursiveFailure;
+
+        private boolean hasRecursiveOutcome;
+        private R recursiveValue;
+        private RuntimeException recursiveRuntimeFailure;
+        private RecursiveComputationException recursiveComputationFailure;
+
+        private R handleRecursion(T argument) throws RecursiveComputationException {
+            if (onRecursion == null) {
+                if (!hasRecursiveOutcome) {
+                    recursiveComputationFailure = new RecursiveComputationException();
+                    hasRecursiveOutcome = true;
+                }
+                throw recursiveComputationFailure;
+            }
+            try {
+                R result = onRecursion.apply(argument);
+                if (!hasRecursiveOutcome) {
+                    recursiveValue = result;
+                    hasRecursiveOutcome = true;
+                }
+                return result;
+            } catch (RuntimeException e) {
+                if (!hasRecursiveOutcome) {
+                    recursiveRuntimeFailure = e;
+                    hasRecursiveOutcome = true;
+                }
+                throw e;
+            }
+        }
+
+        private R resultOrThrow() throws RecursiveComputationException {
+            if (recursiveFailure != null) {
+                throw recursiveFailure;
+            }
+            if (failure != null) {
+                throw failure;
+            }
+            return value;
+        }
     }
 }
