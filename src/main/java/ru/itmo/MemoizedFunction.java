@@ -1,8 +1,17 @@
 package ru.itmo;
 
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class MemoizedFunction<T, R> {
+    private static final Object NULL_KEY = new Object();
+
+    private final ConcurrentMap<Object, LazyValue<R>> values = new ConcurrentHashMap<>();
+    private final Function<T, R> function;
+    private final Function<T, R> onRecursion;
+
     public MemoizedFunction(Function<T, R> function) {
         this(function, null);
     }
@@ -14,7 +23,8 @@ public class MemoizedFunction<T, R> {
      *     в той же точке; может быть {@code null}
      */
     public MemoizedFunction(Function<T, R> function, Function<T, R> onRecursion) {
-        // TODO
+        this.function = function;
+        this.onRecursion = onRecursion;
     }
 
     /**
@@ -47,7 +57,17 @@ public class MemoizedFunction<T, R> {
      * {@code apply} может бросить {@code InterruptedException}, но не обязан.
      */
     public R apply(T argument) throws RecursiveComputationException, InterruptedException {
-        throw new UnsupportedOperationException("TODO");
+        var key = keyFor(argument);
+        var value = values.get(key);
+        if (value == null) {
+            value = values.computeIfAbsent(key, ignored -> {
+                Supplier<R> supplier = () -> function.apply(argument);
+                Supplier<R> recSupplier =
+                        onRecursion == null ? null : () -> onRecursion.apply(argument);
+                return new LazyValue<>(supplier, recSupplier);
+            });
+        }
+        return value.get();
     }
 
     /**
@@ -56,6 +76,11 @@ public class MemoizedFunction<T, R> {
      * не запускает.
      */
     public boolean isComputedAt(T argument) {
-        throw new UnsupportedOperationException("TODO");
+        var value = values.get(keyFor(argument));
+        return value != null && value.isReady();
+    }
+
+    private static Object keyFor(Object argument) {
+        return argument == null ? NULL_KEY : argument;
     }
 }
