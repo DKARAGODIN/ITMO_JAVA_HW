@@ -8,3 +8,9 @@ build/
 out/
 target/
 *.iml
+
+.direnv
+.classpath
+.project
+.settings
+.factorypath
