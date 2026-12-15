@@ -1,6 +1,7 @@
 package ru.itmo.model;
 
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -10,9 +11,11 @@ import ru.itmo.aunit.ATest;
 import ru.itmo.aunit.AfterEach;
 import ru.itmo.aunit.BeforeEach;
 import ru.itmo.aunit.Ignore;
+import ru.itmo.aunit.Rule;
 import ru.itmo.aunit.SetUp;
 import ru.itmo.aunit.Statement;
 import ru.itmo.aunit.TearDown;
+import ru.itmo.aunit.TestRule;
 
 public class TestRunner {
     /**
@@ -36,6 +39,7 @@ public class TestRunner {
         List<Method> afterEach = new ArrayList<>();
         List<Method> setUp = new ArrayList<>();
         List<Method> tearDown = new ArrayList<>();
+        List<Field> rules = new ArrayList<>();
 
         for (Method method : testClass.getDeclaredMethods()) {
             if (method.isAnnotationPresent(ATest.class)) {
@@ -52,6 +56,12 @@ public class TestRunner {
             }
             if (method.isAnnotationPresent(TearDown.class)) {
                 tearDown.add(method);
+            }
+        }
+        for (Field field : testClass.getDeclaredFields()) {
+            if (field.isAnnotationPresent(Rule.class)) {
+                field.setAccessible(true);
+                rules.add(field);
             }
         }
 
@@ -73,7 +83,8 @@ public class TestRunner {
                         results.add(TestResult.ignored(
                                 testClass.getSimpleName(), test.getName(), ignore.reason()));
                     } else {
-                        results.add(runTest(testClass, instance, test, annotation, beforeEach, afterEach));
+                        results.add(runTest(testClass, instance, test, annotation,
+                                beforeEach, afterEach, rules));
                     }
                 }
             }
@@ -95,21 +106,31 @@ public class TestRunner {
     }
 
     private TestResult runTest(Class<?> testClass, Object instance, Method test, ATest annotation,
-            List<Method> beforeEach, List<Method> afterEach) {
+            List<Method> beforeEach, List<Method> afterEach, List<Field> rules) {
         long startNanos = System.nanoTime();
-        Throwable throwable = executeTest(instance, test, beforeEach, afterEach);
+        Outcome outcome = executeTest(instance, test, beforeEach, afterEach, rules);
         return toResult(testClass.getSimpleName(), test.getName(),
-                elapsedNanos(startNanos), throwable, annotation);
+                elapsedNanos(startNanos), outcome, annotation);
     }
 
-    private Throwable executeTest(Object instance, Method test,
-            List<Method> beforeEach, List<Method> afterEach) {
-        Statement statement = buildStatement(instance, test, beforeEach, afterEach);
+    private Outcome executeTest(Object instance, Method test, List<Method> beforeEach,
+            List<Method> afterEach, List<Field> rules) {
+        Statement statement;
+        try {
+            statement = buildStatement(instance, test, beforeEach, afterEach);
+            for (Field field : rules) {
+                TestRule rule = (TestRule) field.get(instance);
+                statement = rule.apply(statement);
+            }
+        } catch (Throwable throwable) {
+            return new Outcome(throwable, false);
+        }
+
         try {
             statement.evaluate();
-            return null;
+            return new Outcome(null, true);
         } catch (Throwable throwable) {
-            return throwable;
+            return new Outcome(throwable, true);
         }
     }
 
@@ -179,7 +200,8 @@ public class TestRunner {
     }
 
     private static TestResult toResult(String testCaseName, String testName, long timeNanos,
-            Throwable throwable, ATest annotation) {
+            Outcome outcome, ATest annotation) {
+        Throwable throwable = outcome.throwable();
         Class<? extends Throwable> expected = annotation.expected();
         boolean hasExpected = expected != ATest.None.class;
 
@@ -190,7 +212,7 @@ public class TestRunner {
             }
             return TestResult.success(testCaseName, testName, timeNanos);
         }
-        if (hasExpected && expected.isInstance(throwable)) {
+        if (outcome.checkExpected() && hasExpected && expected.isInstance(throwable)) {
             return TestResult.success(testCaseName, testName, timeNanos);
         }
         return TestResult.failure(testCaseName, testName, timeNanos, throwable);
@@ -209,5 +231,8 @@ public class TestRunner {
     private static long elapsedNanos(long startNanos) {
         long elapsed = System.nanoTime() - startNanos;
         return elapsed > 0 ? elapsed : 1;
+    }
+
+    private record Outcome(Throwable throwable, boolean checkExpected) {
     }
 }
