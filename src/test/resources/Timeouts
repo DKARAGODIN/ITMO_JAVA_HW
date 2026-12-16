@@ -1,0 +1,28 @@
+Test case: ClassWithTimeouts
+Test: failingTest
+Result FAIL
+Run for some time
+Failed with: java.lang.IllegalStateException: failed in time
+
+Test case: ClassWithTimeouts
+Test: fastTest
+Result SUCCESS
+Run for some time
+
+Test case: ClassWithTimeouts
+Test: slowTest
+Result FAIL
+Run for some time
+Failed with: ru\.itmo\.model\.TestTimeoutException.*
+
+Test case: ClassWithTimeouts
+Test: slowTestWithExpected
+Result FAIL
+Run for some time
+Failed with: ru\.itmo\.model\.TestTimeoutException.*
+
+Test case: ClassWithTimeouts
+Test: stubbornTest
+Result FAIL
+Run for some time
+Failed with: ru\.itmo\.model\.TestTimeoutException.*

@@ -1,0 +1,57 @@
+Test case: SimpleClass
+Test: failTestWithoutExpectedException
+Result FAIL
+Run for some time
+Failed with: java.lang.IllegalStateException: unexpected
+
+Test case: SimpleClass
+Test: ignoreTestNoReason
+Result IGNORED
+Ignore reason: ''
+
+Test case: SimpleClass
+Test: ignoreTestWithReason
+Result IGNORED
+Ignore reason: 'reason'
+
+Test case: SimulatingTests
+Test: longTest
+Result SUCCESS
+Run for some time
+
+Test case: SimpleClass
+Test: okTest
+Result SUCCESS
+Run for some time
+
+Test case: SimulatingTests
+Test: testDivisionByZero
+Result SUCCESS
+Run for some time
+
+Test case: SimulatingTests
+Test: testIncrementAndGet
+Result SUCCESS
+Run for some time
+
+Test case: SimpleClass
+Test: testWithExpectedException
+Result SUCCESS
+Run for some time
+
+Test case: SimpleClass
+Test: testWithExpectedExceptionNotThrown
+Result FAIL
+Run for some time
+Failed with: java\.lang\.AssertionError.*
+
+Test case: SimpleClass
+Test: testWithExpectedSuperclass
+Result SUCCESS
+Run for some time
+
+Test case: SimpleClass
+Test: testWithOtherException
+Result FAIL
+Run for some time
+Failed with: java.lang.UnsupportedOperationException
